@@ -15,7 +15,24 @@ class RepositoryManager:
         self.use_duckdb = use_duckdb
         self.local = threading.local()
         self.is_duck = False
+        self._cache_lock = threading.Lock()
+        self._mutation_version = 0
+        self._all_objects_cache: Optional[List[Dict[str, Any]]] = None
+        self._all_objects_ver = -1
+        self._deps_cache: Optional[List[Tuple[Any, ...]]] = None
+        self._deps_ver = -1
+        self._stats_cache: Optional[Dict[str, Any]] = None
+        self._stats_ver = -1
         self._create_tables()
+
+    @property
+    def mutation_version(self) -> int:
+        with self._cache_lock:
+            return self._mutation_version
+
+    def _bump_version(self) -> None:
+        with self._cache_lock:
+            self._mutation_version += 1
 
     def get_connection(self) -> Any:
         """Return a thread-safe connection dedicated to the calling thread."""
@@ -31,6 +48,13 @@ class RepositoryManager:
             else:
                 self.local.conn = sqlite3.connect(self.db_path, check_same_thread=False)
                 self.is_duck = False
+            if not self.is_duck:
+                try:
+                    self.local.conn.execute("PRAGMA journal_mode=WAL")
+                    self.local.conn.execute("PRAGMA synchronous=NORMAL")
+                    self.local.conn.execute("PRAGMA temp_store=MEMORY")
+                except Exception:
+                    pass
         return self.local.conn
 
     def _create_tables(self) -> None:
@@ -64,6 +88,22 @@ class RepositoryManager:
                 self.execute("ALTER TABLE objects ADD COLUMN wave_id INT")
             if "updated_at" not in existing_cols:
                 self.execute("ALTER TABLE objects ADD COLUMN updated_at DATETIME")
+            if "mapped_config" not in existing_cols:
+                self.execute("ALTER TABLE objects ADD COLUMN mapped_config TEXT")
+            self.execute(
+                """
+                CREATE TABLE IF NOT EXISTS saved_flows (
+                    id VARCHAR(180) PRIMARY KEY,
+                    tech_name VARCHAR(100) NOT NULL,
+                    mode VARCHAR(30) DEFAULT 'full',
+                    direction VARCHAR(30) DEFAULT 'full',
+                    trace_column VARCHAR(100) DEFAULT '',
+                    flow_json TEXT,
+                    flow_svg TEXT,
+                    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                )
+                """
+            )
 
     def execute(self, query: str, params: Optional[List[Any]] = None) -> Any:
         if params is None:
@@ -73,6 +113,9 @@ class RepositoryManager:
         cursor.execute(query, params)
         if not self.is_duck:
             conn.commit()
+        q_head = query.lstrip().split(None, 1)[0].upper() if query.strip() else ""
+        if q_head in {"INSERT", "UPDATE", "DELETE", "REPLACE", "CREATE", "ALTER"}:
+            self._bump_version()
         return cursor
 
     def query_all(self, query: str, params: Optional[List[Any]] = None) -> List[Tuple[Any, ...]]:
@@ -142,12 +185,21 @@ class RepositoryManager:
         }
 
     def get_all_objects(self) -> List[Dict[str, Any]]:
+        with self._cache_lock:
+            if self._all_objects_cache is not None and self._all_objects_ver == self._mutation_version:
+                return [dict(o) for o in self._all_objects_cache]
+            ver = self._mutation_version
         query = """
         SELECT tech_name, object_type, description, complexity_score, migration_path,
                status, warning_code, wave_id, raw_metadata
         FROM objects
         """
-        return [self._row_to_object(r) for r in self.query_all(query)]
+        fresh = [self._row_to_object(r) for r in self.query_all(query)]
+        with self._cache_lock:
+            if ver == self._mutation_version:
+                self._all_objects_cache = fresh
+                self._all_objects_ver = ver
+        return [dict(o) for o in fresh]
 
     def get_object(self, tech_name: str) -> Optional[Dict[str, Any]]:
         query = """
@@ -203,6 +255,10 @@ class RepositoryManager:
             )
 
     def get_stats(self) -> Dict[str, Any]:
+        with self._cache_lock:
+            if self._stats_cache is not None and self._stats_ver == self._mutation_version:
+                return dict(self._stats_cache)
+            ver = self._mutation_version
         total = self.query_all("SELECT COUNT(*) FROM objects")[0][0]
         by_type = dict(self.query_all("SELECT object_type, COUNT(*) FROM objects GROUP BY object_type"))
         by_path = dict(self.query_all("SELECT COALESCE(migration_path, 'UNASSIGNED'), COUNT(*) FROM objects GROUP BY migration_path"))
@@ -210,7 +266,7 @@ class RepositoryManager:
         avg_row = self.query_all("SELECT AVG(complexity_score) FROM objects")[0][0]
         deps_count = self.query_all("SELECT COUNT(*) FROM dependencies")[0][0]
         warnings_count = self.query_all("SELECT COUNT(*) FROM objects WHERE warning_code IS NOT NULL")[0][0]
-        return {
+        stats = {
             "total_objects": total,
             "total_dependencies": deps_count,
             "avg_complexity": round(float(avg_row), 2) if avg_row is not None else 0.0,
@@ -219,6 +275,11 @@ class RepositoryManager:
             "by_path": by_path,
             "by_status": by_status,
         }
+        with self._cache_lock:
+            if ver == self._mutation_version:
+                self._stats_cache = stats
+                self._stats_ver = ver
+        return dict(stats)
 
     def save_wave_schedule(self, waves: List[Dict[str, Any]]) -> None:
         self.execute("DELETE FROM wave_schedule")
@@ -262,7 +323,131 @@ class RepositoryManager:
         }
 
     def get_all_dependencies(self) -> List[Tuple[Any, ...]]:
-        return self.query_all("SELECT source_obj, target_obj, dependency_type FROM dependencies")
+        with self._cache_lock:
+            if self._deps_cache is not None and self._deps_ver == self._mutation_version:
+                return list(self._deps_cache)
+            ver = self._mutation_version
+        deps = self.query_all("SELECT source_obj, target_obj, dependency_type FROM dependencies")
+        with self._cache_lock:
+            if ver == self._mutation_version:
+                self._deps_cache = deps
+                self._deps_ver = ver
+        return list(deps)
+
+    def save_object_mapping(self, tech_name: str, mapped_config: Dict[str, Any]) -> None:
+        """Persist user-edited object-specific flow mapping configuration."""
+        cfg_json = json.dumps(mapped_config or {})
+        self.execute(
+            "UPDATE objects SET mapped_config = ?, updated_at = CURRENT_TIMESTAMP WHERE tech_name = ?",
+            [cfg_json, tech_name],
+        )
+
+    def get_object_mapping(self, tech_name: str) -> Dict[str, Any]:
+        """Return persisted mapping overrides for an object, or empty dict."""
+        try:
+            rows = self.query_all("SELECT mapped_config FROM objects WHERE tech_name = ?", [tech_name])
+            if rows and rows[0][0]:
+                raw = rows[0][0]
+                return json.loads(raw) if isinstance(raw, str) else dict(raw)
+        except Exception:
+            pass
+        return {}
+
+    def get_transformations_for_target(self, target_obj: str) -> List[Dict[str, Any]]:
+        """Return all transformations whose target_obj matches the given object."""
+        rows = self.query_all(
+            "SELECT tran_id, source_obj, target_obj, rule_type, field_mappings, routines_abap FROM transformations WHERE target_obj = ?",
+            [target_obj],
+        )
+        return [
+            {
+                "tran_id": r[0],
+                "source_obj": r[1],
+                "target_obj": r[2],
+                "rule_type": r[3],
+                "field_mappings": json.loads(r[4]) if isinstance(r[4], str) else (r[4] or []),
+                "routines_abap": json.loads(r[5]) if isinstance(r[5], str) else (r[5] or []),
+            }
+            for r in rows
+        ]
+
+    def save_flow_snapshot(
+        self,
+        tech_name: str,
+        mode: str = "full",
+        direction: str = "full",
+        trace_column: str = "",
+        flow_json: Optional[Dict[str, Any]] = None,
+        flow_svg: str = "",
+    ) -> Dict[str, Any]:
+        """Persist an interactive flow/lineage/impact snapshot and rendered SVG in metadata_repo.db."""
+        snap_id = f"{tech_name.upper()}::{mode.lower()}::{direction.lower()}::{trace_column.upper().strip()}"
+        self.execute(
+            """
+            INSERT OR REPLACE INTO saved_flows (id, tech_name, mode, direction, trace_column, flow_json, flow_svg, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+            """,
+            [snap_id, tech_name, mode, direction, trace_column.upper().strip(), json.dumps(flow_json or {}), flow_svg or ""],
+        )
+        return self.get_flow_snapshot(tech_name, mode=mode, direction=direction, trace_column=trace_column) or {"id": snap_id, "tech_name": tech_name}
+
+    def get_flow_snapshot(
+        self,
+        tech_name: str,
+        mode: str = "full",
+        direction: str = "full",
+        trace_column: str = "",
+    ) -> Optional[Dict[str, Any]]:
+        """Retrieve a persisted flow/lineage snapshot by object and filter key."""
+        snap_id = f"{tech_name.upper()}::{mode.lower()}::{direction.lower()}::{trace_column.upper().strip()}"
+        rows = self.query_all(
+            "SELECT id, tech_name, mode, direction, trace_column, flow_json, flow_svg, updated_at FROM saved_flows WHERE id = ?",
+            [snap_id],
+        )
+        if not rows:
+            return None
+        r = rows[0]
+        return {
+            "id": r[0],
+            "tech_name": r[1],
+            "mode": r[2],
+            "direction": r[3],
+            "trace_column": r[4],
+            "flow_json": json.loads(r[5]) if isinstance(r[5], str) else (r[5] or {}),
+            "flow_svg": r[6] or "",
+            "updated_at": str(r[7]) if r[7] else None,
+        }
+
+    def list_saved_flows(self, tech_name: Optional[str] = None) -> List[Dict[str, Any]]:
+        """List saved flow/lineage snapshots (excluding large SVG payload from index summary)."""
+        if tech_name:
+            rows = self.query_all(
+                "SELECT id, tech_name, mode, direction, trace_column, updated_at FROM saved_flows WHERE tech_name = ? ORDER BY updated_at DESC",
+                [tech_name],
+            )
+        else:
+            rows = self.query_all(
+                "SELECT id, tech_name, mode, direction, trace_column, updated_at FROM saved_flows ORDER BY updated_at DESC"
+            )
+        return [
+            {
+                "id": r[0],
+                "tech_name": r[1],
+                "mode": r[2],
+                "direction": r[3],
+                "trace_column": r[4],
+                "updated_at": str(r[5]) if r[5] else None,
+            }
+            for r in rows
+        ]
+
+    def clear_inventory(self) -> None:
+        """Clear scanned metadata tables before a fresh live S21 rescan."""
+        self.execute("DELETE FROM dependencies")
+        self.execute("DELETE FROM transformations")
+        self.execute("DELETE FROM wave_schedule")
+        self.execute("DELETE FROM saved_flows")
+        self.execute("DELETE FROM objects")
 
     def close(self) -> None:
         if hasattr(self.local, "conn") and self.local.conn:

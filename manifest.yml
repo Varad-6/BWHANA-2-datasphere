@@ -1,0 +1,35 @@
+---
+applications:
+  - name: bw-morph-api
+    memory: 256M
+    disk_quota: 2048M
+    instances: 1
+    stack: cflinuxfs4
+    buildpacks:
+      - python_buildpack
+    command: python -m uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    health-check-type: http
+    health-check-http-endpoint: /api/v1/health
+    timeout: 180
+    routes:
+      - route: bw-morph-api.cfapps.eu30.hana.ondemand.com
+    env:
+      SAP_READ_ONLY: "true"
+      REPOSITORY_TYPE: "sqlite"
+      REPOSITORY_DB_PATH: "metadata_repo.db"
+
+  - name: bw-morph-ui
+    memory: 256M
+    disk_quota: 2048M
+    instances: 1
+    stack: cflinuxfs4
+    buildpacks:
+      - python_buildpack
+    command: python -m streamlit run dashboard/app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true --server.enableCORS false --server.enableXsrfProtection false
+    health-check-type: http
+    health-check-http-endpoint: /_stcore/health
+    timeout: 180
+    routes:
+      - route: bw-morph.cfapps.eu30.hana.ondemand.com
+    env:
+      BW_MORPH_API_URL: "https://bw-morph-api.cfapps.eu30.hana.ondemand.com/api/v1"

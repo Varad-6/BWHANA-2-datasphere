@@ -1,0 +1,25 @@
+# Secrets & local environment
+.env
+.env.*
+
+# Git & agent metadata
+.git/
+.gitignore
+.agents/
+
+# Python caches & tests
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+tests/
+
+# Heavy local tooling, Playwright node_modules, and slide/doc binaries
+clean_code/
+docs/
+*.log
+*.pptx
+*.docx
+TEMP_FILES.md

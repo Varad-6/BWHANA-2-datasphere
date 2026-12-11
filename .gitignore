@@ -15,4 +15,11 @@ ENV/
 
 # Database files
 *.db
+*.db-wal
+*.db-shm
 *.sqlite3
+
+# Node / Playwright & Runtime Logs
+node_modules/
+debug.log
+clean_code/playwright/test-results/

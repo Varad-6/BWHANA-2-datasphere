@@ -1,0 +1,22 @@
+{
+  "$schema": "https://sap.com/csn/v1",
+  "meta": {
+    "creator": "BW4HANA-Datasphere-Migration-Accelerator",
+    "version": "1.0.0"
+  },
+  "definitions": {
+    "0AMODE": {
+      "kind": "entity",
+      "@EndUserText.label": "Audit Mode",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0AMODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20,
+          "@EndUserText.label": "Audit Mode"
+        }
+      }
+    }
+  }
+}

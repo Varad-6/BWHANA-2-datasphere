@@ -1,0 +1,152 @@
+{
+  "$schema": "https://sap.com/csn/v1",
+  "meta": {
+    "creator": "BW4HANA-Datasphere-Migration-Accelerator",
+    "version": "1.0.0"
+  },
+  "definitions": {
+    "ZSAM_PR_Q02": {
+      "kind": "entity",
+      "@EndUserText.label": "PR Item Analysis Query",
+      "@Analytics.dataCategory": "#CUBE",
+      "@Analytics.analyticModel": true,
+      "elements": {
+        "RECORD_COUNT": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "Record Count",
+          "@Analytics.Measure": true
+        }
+      },
+      "@Analytics.baseModel": "ZSAM_PR_CP"
+    },
+    "ZSAM_PR_CP": {
+      "kind": "entity",
+      "@EndUserText.label": "MM Purchase Requisition CP",
+      "@Analytics.dataCategory": "#CUBE",
+      "query": "WITH\n  \"U1\" AS (\n    SELECT\n      \"BANFN\",\n      \"BNFPO\",\n      \"BSART\",\n      \"MATNR\",\n      \"TXZ01\",\n      \"MENGE\",\n      \"MEINS\",\n      \"WERKS\",\n      \"LFDAT\",\n      \"AFNAM\",\n      \"EKGRP\"\n    FROM \"ZSAM_PR01\"\n  )\nSELECT *\nFROM \"U1\"",
+      "elements": {
+        "BANFN": {
+          "type": "cds.String",
+          "length": 10,
+          "@EndUserText.label": "BANFN"
+        },
+        "BNFPO": {
+          "type": "cds.String",
+          "length": 5,
+          "@EndUserText.label": "BNFPO"
+        },
+        "BSART": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "BSART"
+        },
+        "MATNR": {
+          "type": "cds.String",
+          "length": 18,
+          "@EndUserText.label": "MATNR"
+        },
+        "TXZ01": {
+          "type": "cds.String",
+          "length": 40,
+          "@EndUserText.label": "TXZ01"
+        },
+        "MENGE": {
+          "type": "cds.Decimal",
+          "precision": 13,
+          "scale": 3,
+          "@EndUserText.label": "MENGE",
+          "@Semantics.quantity.unitOfMeasure": "MEINS"
+        },
+        "MEINS": {
+          "type": "cds.String",
+          "length": 255,
+          "@EndUserText.label": "Unit of Measure"
+        },
+        "WERKS": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "WERKS"
+        },
+        "LFDAT": {
+          "type": "cds.Date",
+          "@EndUserText.label": "LFDAT"
+        },
+        "AFNAM": {
+          "type": "cds.String",
+          "length": 12,
+          "@EndUserText.label": "AFNAM"
+        },
+        "EKGRP": {
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "EKGRP"
+        }
+      }
+    },
+    "ZSAM_PR01": {
+      "kind": "entity",
+      "@EndUserText.label": "MM Purchase Requisition ADSO",
+      "@Analytics.dataCategory": "#FACT",
+      "elements": {
+        "BANFN": {
+          "type": "cds.String",
+          "length": 10,
+          "@EndUserText.label": "BANFN",
+          "key": true
+        },
+        "BNFPO": {
+          "type": "cds.String",
+          "length": 5,
+          "@EndUserText.label": "BNFPO",
+          "key": true
+        },
+        "BSART": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "BSART"
+        },
+        "MATNR": {
+          "type": "cds.String",
+          "length": 18,
+          "@EndUserText.label": "MATNR"
+        },
+        "TXZ01": {
+          "type": "cds.String",
+          "length": 40,
+          "@EndUserText.label": "TXZ01"
+        },
+        "MENGE": {
+          "type": "cds.Decimal",
+          "precision": 13,
+          "scale": 3,
+          "@EndUserText.label": "MENGE",
+          "@Semantics.quantity.unitOfMeasure": "MEINS"
+        },
+        "MEINS": {
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "MEINS"
+        },
+        "WERKS": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "WERKS"
+        },
+        "LFDAT": {
+          "type": "cds.Date",
+          "@EndUserText.label": "LFDAT"
+        },
+        "AFNAM": {
+          "type": "cds.String",
+          "length": 12,
+          "@EndUserText.label": "AFNAM"
+        },
+        "EKGRP": {
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "EKGRP"
+        }
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS objects (
     warning_code VARCHAR(100),
     wave_id INT,
     raw_metadata JSON,
+    mapped_config JSON,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -54,5 +55,16 @@ CREATE TABLE IF NOT EXISTS phase_status (
     phase_id VARCHAR(20) PRIMARY KEY,
     status VARCHAR(30) DEFAULT 'PENDING', -- PENDING, RUNNING, COMPLETED, ERROR
     summary JSON,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS saved_flows (
+    id VARCHAR(180) PRIMARY KEY,
+    tech_name VARCHAR(100) NOT NULL,
+    mode VARCHAR(30) DEFAULT 'full',
+    direction VARCHAR(30) DEFAULT 'full',
+    trace_column VARCHAR(100) DEFAULT '',
+    flow_json JSON,
+    flow_svg TEXT,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

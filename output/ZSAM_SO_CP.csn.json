@@ -1,0 +1,79 @@
+{
+  "$schema": "https://sap.com/csn/v1",
+  "meta": {
+    "creator": "BW4HANA-Datasphere-Migration-Accelerator",
+    "version": "1.0.0"
+  },
+  "definitions": {
+    "ZSAM_SO_CP": {
+      "kind": "entity",
+      "@EndUserText.label": "Sales Order CompositeProvider",
+      "@Analytics.dataCategory": "#CUBE",
+      "query": "WITH\n  \"U1\" AS (\n    SELECT\n      \"ORDER_ID\",\n      \"CUST_NAME\",\n      \"CITY\",\n      \"AMOUNT\",\n      \"CURRENCY\"\n    FROM \"ZSAM_SO01\"\n  )\nSELECT *\nFROM \"U1\"",
+      "elements": {
+        "ORDER_ID": {
+          "type": "cds.String",
+          "length": 10,
+          "@EndUserText.label": "ORDER_ID"
+        },
+        "CUST_NAME": {
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "CUST_NAME"
+        },
+        "CITY": {
+          "type": "cds.String",
+          "length": 20,
+          "@EndUserText.label": "CITY"
+        },
+        "AMOUNT": {
+          "type": "cds.Decimal",
+          "precision": 15,
+          "scale": 2,
+          "@EndUserText.label": "AMOUNT",
+          "@Semantics.amount.currencyCode": "CURRENCY"
+        },
+        "CURRENCY": {
+          "type": "cds.String",
+          "length": 255,
+          "@EndUserText.label": "Currency Key"
+        }
+      }
+    },
+    "ZSAM_SO01": {
+      "kind": "entity",
+      "@EndUserText.label": "Sales Order ADSO",
+      "@Analytics.dataCategory": "#FACT",
+      "elements": {
+        "ORDER_ID": {
+          "type": "cds.String",
+          "length": 10,
+          "@EndUserText.label": "ORDER_ID",
+          "key": true
+        },
+        "CUST_NAME": {
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "CUST_NAME"
+        },
+        "CITY": {
+          "type": "cds.String",
+          "length": 20,
+          "@EndUserText.label": "CITY"
+        },
+        "AMOUNT": {
+          "type": "cds.Decimal",
+          "precision": 15,
+          "scale": 2,
+          "@EndUserText.label": "AMOUNT",
+          "@Semantics.amount.currencyCode": "CURRENCY"
+        },
+        "CURRENCY": {
+          "type": "cds.String",
+          "length": 10,
+          "@EndUserText.label": "CURRENCY"
+        }
+      }
+    }
+  }
+}

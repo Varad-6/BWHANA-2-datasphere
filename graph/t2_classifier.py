@@ -25,7 +25,7 @@ class ObjectClassifier:
             path = "Path 1"
             score = 1
 
-            if obj_type in ["SOURCE_SYSTEM", "DATASOURCE"]:
+            if obj_type in ["SOURCE_SYSTEM", "DATASOURCE", "INFOSOURCE"]:
                 path = "Path 1"
                 score = 1
             elif obj_type == "INFOOBJECT":

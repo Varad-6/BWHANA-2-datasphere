@@ -20,6 +20,47 @@ SAMPLE_BW_METADATA = {
                 {"name": "NETWR", "type": "DEC", "length": 15, "decimals": 2},
                 {"name": "WAERK", "type": "CUKY", "length": 5}
             ]
+        },
+        {
+            "tech_name": "ZBW_EKPO",
+            "object_type": "DATASOURCE",
+            "source_system": "S4HCLNT100",
+            "adapter": "FILE",
+            "description": "EKPO Data From File (S21 ZNS_BW Reference)",
+            "fields": [
+                {"name": "EBELN", "type": "NUMC", "length": 11, "is_key": True},
+                {"name": "EBELP", "type": "INT2", "length": 3, "is_key": True},
+                {"name": "MATNR", "type": "CHAR", "length": 18},
+                {"name": "BUKRS", "type": "CHAR", "length": 4},
+                {"name": "WERKS", "type": "CHAR", "length": 4},
+                {"name": "LGORT", "type": "CHAR", "length": 4},
+                {"name": "MATKL", "type": "CHAR", "length": 8},
+                {"name": "INFNR", "type": "NUMC", "length": 11},
+                {"name": "MENGE", "type": "QUAN", "length": 7, "decimals": 2, "unit_ref": "MEINS"},
+                {"name": "MEINS", "type": "UNIT", "length": 3},
+                {"name": "PEINH", "type": "INT2", "length": 3},
+                {"name": "NETWR", "type": "DEC", "length": 12, "decimals": 2},
+                {"name": "BRTWR", "type": "DEC", "length": 12, "decimals": 2}
+            ]
+        }
+    ],
+    "infosources": [
+        {
+            "tech_name": "ZBW_EKPO_ITEM",
+            "object_type": "INFOSOURCE",
+            "source_ds": "ZBW_EKPO",
+            "description": "EKPO Line Item InfoSource (TRCS)",
+            "fields": [
+                {"name": "EBELN", "type": "NUMC", "length": 11, "is_key": True},
+                {"name": "EBELP", "type": "INT2", "length": 3, "is_key": True},
+                {"name": "MATNR", "type": "CHAR", "length": 18},
+                {"name": "WERKS", "type": "CHAR", "length": 4},
+                {"name": "MATKL", "type": "CHAR", "length": 8},
+                {"name": "MENGE", "type": "QUAN", "length": 7, "decimals": 2, "unit_ref": "MEINS"},
+                {"name": "MEINS", "type": "UNIT", "length": 3},
+                {"name": "NETWR", "type": "DEC", "length": 12, "decimals": 2},
+                {"name": "BRTWR", "type": "DEC", "length": 12, "decimals": 2}
+            ]
         }
     ],
     "infoobjects": [
@@ -132,6 +173,32 @@ SAMPLE_BW_METADATA = {
             "description": "Sales Cube ADSO",
             "keys": ["0CUSTOMER", "0CALDAY"],
             "fields": ["0MATERIAL", "0AMOUNT", "0QUANTITY"]
+        },
+        {
+            "tech_name": "ZBW_POIT",
+            "object_type": "ADSO",
+            "adso_type": "STANDARD",
+            "description": "Purchase Line Item ADSO (S21 ZNS_BW)",
+            "keys": ["EBELN", "EBELP"],
+            "physical_tables": {
+                "inbound": "/BIC/AZBW_POIT1",
+                "active": "/BIC/AZBW_POIT2",
+                "changelog": "/BIC/AZBW_POIT3",
+            },
+            "has_changelog": True,
+            "fields": [
+                {"name": "MATNR", "type": "CHAR", "length": 18, "label": "Material"},
+                {"name": "BUKRS", "type": "CHAR", "length": 4, "label": "Company Code"},
+                {"name": "WERKS", "type": "CHAR", "length": 4, "label": "Plant"},
+                {"name": "LGORT", "type": "CHAR", "length": 4, "label": "Storage Location"},
+                {"name": "MATKL", "type": "CHAR", "length": 8, "label": "Material Group"},
+                {"name": "INFNR", "type": "NUMC", "length": 11, "label": "Info Record"},
+                {"name": "MENGE", "type": "QUAN", "length": 7, "decimals": 2, "unit_ref": "MEINS", "label": "PO Quantity"},
+                {"name": "MEINS", "type": "UNIT", "length": 3, "label": "Order Unit"},
+                {"name": "PEINH", "type": "INT2", "length": 3, "label": "Price Unit"},
+                {"name": "NETWR", "type": "DEC", "length": 12, "decimals": 2, "label": "Net Order Value"},
+                {"name": "BRTWR", "type": "DEC", "length": 12, "decimals": 2, "label": "Gross Order Value"},
+            ]
         }
     ],
     "composite_providers": [
@@ -143,6 +210,40 @@ SAMPLE_BW_METADATA = {
             "associations": [
                 {"field": "0CUSTOMER", "target_io": "0CUSTOMER"},
                 {"field": "0MATERIAL", "target_io": "0MATERIAL"}
+            ]
+        },
+        {
+            "tech_name": "ZCP_EKPO",
+            "object_type": "COMPOSITE_PROVIDER",
+            "description": "Purchase CP (S21 ZNS_BW CompositeProvider)",
+            "external_hana_view": False,
+            "reusable_in_cp": True,
+            "sources": ["ZBW_POIT"],
+            "tree": {
+                "id": "UNION_ZCP_EKPO",
+                "operation": "UNION",
+                "branches": [
+                    {"id": "SRC_ZBW_POIT", "operation": "SOURCE", "source": "ZBW_POIT"}
+                ],
+                "fields": [
+                    {"name": "EBELN", "type": "NUMC", "length": 11, "is_key": True, "label": "Purchasing Document"},
+                    {"name": "EBELP", "type": "INT2", "length": 3, "is_key": True, "label": "Item"},
+                    {"name": "MATNR", "type": "CHAR", "length": 18, "label": "Material"},
+                    {"name": "MATKL", "type": "CHAR", "length": 8, "label": "Material Group"},
+                    {"name": "WERKS", "type": "CHAR", "length": 4, "label": "Plant"},
+                    {"name": "MENGE", "type": "QUAN", "length": 7, "decimals": 2, "label": "Quantity"},
+                    {"name": "MEINS", "type": "UNIT", "length": 3, "label": "Unit"},
+                    {"name": "NETPR", "type": "DEC", "length": 12, "decimals": 2, "label": "Net Price"},
+                    {"name": "BRTWR", "type": "DEC", "length": 12, "decimals": 2, "label": "Gross Value"},
+                ],
+                "associations": [
+                    {"field": "MATNR", "target_io": "0MATERIAL"},
+                    {"field": "MATKL", "target_io": "0MATL_GROUP"},
+                ],
+            },
+            "associations": [
+                {"field": "MATNR", "target_io": "0MATERIAL"},
+                {"field": "MATKL", "target_io": "0MATL_GROUP"},
             ]
         }
     ],
@@ -158,6 +259,29 @@ SAMPLE_BW_METADATA = {
             "key_figures": [
                 {"tech_name": "0AMOUNT", "label": "Sales Amount"},
                 {"tech_name": "CKF_GROSS_MARGIN", "label": "Calculated Gross Margin", "formula": "0AMOUNT * 0.15"}
+            ]
+        },
+        {
+            "tech_name": "ZBW_Q001",
+            "object_type": "BEX_QUERY",
+            "description": "Purchase Query (S21 ZNS_BW over ZCP_EKPO)",
+            "infoprovider": "ZCP_EKPO",
+            "rows": [
+                {"name": "EBELN", "label": "Purchasing Document"},
+                {"name": "EBELP", "label": "Item"},
+                {"name": "MATKL", "label": "Material Group"},
+                {"name": "MATNR", "label": "Material"}
+            ],
+            "free_characteristics": ["WERKS", "BUKRS"],
+            "fixed_filters": [],
+            "variables": [
+                {"name": "P_WERKS", "io": "WERKS", "type": "SINGLE_OPTIONAL", "processing": "MANUAL", "mandatory": False, "default_value": ""}
+            ],
+            "key_figures": [
+                {"tech_name": "NETPR", "label": "Net Price", "kf_type": "BASE", "unit_ref": "MEINS"},
+                {"tech_name": "1ROWCOUNT", "label": "Number of Records", "kf_type": "CKF", "formula": "COUNT(*)"},
+                {"tech_name": "MENGE", "label": "Quantity", "kf_type": "BASE", "unit_ref": "MEINS"},
+                {"tech_name": "CKF_PO_AMOUNT", "label": "PO Amount", "kf_type": "CKF", "formula": "MENGE * 10", "exception_agg": "SUM"}
             ]
         }
     ],
@@ -200,6 +324,25 @@ SAMPLE_BW_METADATA = {
                     "abap_code": "RESULT = SOURCE_FIELDS-NETWR * 1.18. \" Apply 18% Tax Rate"
                 }
             ]
+        },
+        {
+            "tran_id": "TR_ZBW_EKPO_ITEM_TO_ZBW_POIT",
+            "object_type": "TRANSFORMATION",
+            "source_obj": "ZBW_EKPO_ITEM",
+            "target_obj": "ZBW_POIT",
+            "rule_type": "DIRECT",
+            "field_mappings": [
+                {"source": "EBELN", "target": "EBELN", "rule": "DIRECT"},
+                {"source": "EBELP", "target": "EBELP", "rule": "DIRECT"},
+                {"source": "MATNR", "target": "MATNR", "rule": "DIRECT"},
+                {"source": "WERKS", "target": "WERKS", "rule": "DIRECT"},
+                {"source": "MATKL", "target": "MATKL", "rule": "DIRECT"},
+                {"source": "MENGE", "target": "MENGE", "rule": "DIRECT"},
+                {"source": "MEINS", "target": "MEINS", "rule": "DIRECT"},
+                {"source": "NETWR", "target": "NETWR", "rule": "DIRECT"},
+                {"source": "BRTWR", "target": "BRTWR", "rule": "DIRECT"}
+            ],
+            "routines_abap": []
         }
     ],
     "process_chains": [

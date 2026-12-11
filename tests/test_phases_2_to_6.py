@@ -84,7 +84,8 @@ def test_transformation_csn_has_elements_and_unprefixed_query(repo):
     view_def = defs["V_DS_SRC_TO_ADSO_TGT"]
     assert "elements" in view_def
     assert "0CUSTOMER" in view_def["elements"]
-    assert 'FROM "DS_SRC"' in view_def["query"]
+    assert view_def["query"]["SELECT"]["from"]["ref"] == ["DS_SRC"]
+    assert 'FROM "DS_SRC"' in res["sql"]
     assert "SAP_BW_MIGRATION" not in str(res["csn"])
 
 

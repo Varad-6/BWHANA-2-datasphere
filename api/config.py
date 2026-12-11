@@ -24,7 +24,18 @@ class Settings(BaseSettings):
     sap_rfc_port: int = 3300
     sap_http_port: int = 8000
     sap_https_port: int = 44300
+    sap_fallback_hosts: str = "aissapsrv"
+    sap_keepalive_interval_sec: int = 60
     sap_read_only: bool = True
+
+    # SAP HANA DB Inbound (HDD - Strict SELECT-Only Metadata Reads)
+    sap_hana_host: str = ""
+    sap_hana_instance: str = "10"
+    sap_hana_port: int = 0
+    sap_hana_sid: str = "HDD"
+    sap_hana_user: str = ""
+    sap_hana_password: str = ""
+    sap_hana_schema: str = "SAPHANADB"
 
     # Repository
     repository_type: str = "sqlite"

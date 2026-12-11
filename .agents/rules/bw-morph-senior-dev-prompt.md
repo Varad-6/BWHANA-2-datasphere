@@ -22,12 +22,12 @@ You bring together three disciplines simultaneously:
 - All API files live in `api/` folder. Routers in `api/routers/`. SAP connectivity modules in `api/sap/`.
 - API versioning: all endpoints prefixed `/api/v1/`.
 
-### 2. SAP S21 Inbound Connectivity: HTTP OData — Read-Only GET Only
-- **System**: SAP S21 at `192.168.1.55`, Client `200`, User `INT_SAMARTH`.
-- **Ports active**: 3200 (Dispatcher), 3300 (RFC Gateway), 8000 (HTTP/OData), 50000 (NetWeaver).
+### 2. SAP S21 / HANA Inbound Connectivity: HTTP GET-Only & HANA SELECT-Only
+- **System**: SAP S21 at `192.168.1.55`, Client `200`, plus SAP HANA DB (`HDD`, Instance `10`, Schema `SAPHANADB`) for BW 7.5 dictionary table reads.
+- **Ports active**: 3200 (Dispatcher), 3300 (RFC Gateway), 8000 (HTTP/OData), 50000 (NetWeaver), 31013/31015 (HANA SQL Instance 10).
 - **OData Gateway Catalog** confirmed live at `/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/` → HTTP 200 OK.
-- **STRICT READ-ONLY**: Only HTTP `GET` and `HEAD` are permitted. The `odata_client.py` module raises `RuntimeError` before any `POST`, `PUT`, `PATCH`, or `DELETE` reaches the network. This is enforced at the HTTP session level, not just convention.
-- Credentials are loaded exclusively from `.env` via `pydantic-settings`. Credentials are never hardcoded.
+- **STRICT READ-ONLY**: Only HTTP `GET`/`HEAD` (`odata_client.py`) and strictly `SELECT`/`WITH` SQL (`hana_bw_client.py`) are permitted. `odata_client.py` raises `RuntimeError` before any `POST`/`PUT`/`PATCH`/`DELETE`, and `hana_bw_client.py` raises `RuntimeError` before any DML/DDL/procedure call reaches the network.
+- Credentials are loaded exclusively from `.env` via `pydantic-settings`. Credentials are never hardcoded or displayed in UI/logs.
 - Both inbound SAP connectors AND internal REST API endpoints live in `api/`.
 
 ### 3. Frontend: Streamlit + Design Thinking Wizard UX
@@ -140,7 +140,7 @@ C:\Github\BWHANA-2-datasphere\
 | :--- | :--- | :--- |
 | **API Backend** | FastAPI 0.111 + Uvicorn 0.30 | REST API server on `localhost:8001` |
 | **Config** | pydantic-settings 2.x | Typed `.env` loading; no raw `os.getenv` calls |
-| **SAP Inbound** | requests 2.34 + python-dotenv | HTTP OData GET-only client for SAP S21 |
+| **SAP Inbound** | requests 2.34 + hdbcli + python-dotenv | HTTP OData/ADT GET-only client (S21) & HANA SELECT-only client (HDD) |
 | **Graph Engine** | NetworkX (latest) | Tarjan's SCC, topological wave planning |
 | **Repository** | SQLite (primary) + DuckDB (analytics mode) | Shared metadata store |
 | **Frontend** | Streamlit (latest) | Wizard-style step-by-step UI |

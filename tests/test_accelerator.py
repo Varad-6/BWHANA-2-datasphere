@@ -51,7 +51,7 @@ def test_t5_infoobject_csn_generator(repo):
     migrator = MasterDataMigrator(repo, space_name="TEST_SPACE")
     csn_doc = migrator.convert_infoobject("0CUSTOMER")
 
-    assert "$schema" in csn_doc
+    assert csn_doc.get("$version") == "2.0"
     definitions = csn_doc["definitions"]
     assert "TEST_SPACE.0CUSTOMER" in definitions
     assert "TEST_SPACE.0CUSTOMER_TEXT" in definitions

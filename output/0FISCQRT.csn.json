@@ -1,0 +1,46 @@
+{
+  "$schema": "https://sap.com/csn/v1",
+  "meta": {
+    "creator": "BW4HANA-Datasphere-Migration-Accelerator",
+    "version": "1.0.0"
+  },
+  "definitions": {
+    "0FISCQRT": {
+      "kind": "entity",
+      "@EndUserText.label": "Fiscal Year/Quarter",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0FISCQRT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 5,
+          "@EndUserText.label": "Fiscal Year/Quarter"
+        },
+        "FISCVARNT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@EndUserText.label": "Fiscal Year Variant"
+        },
+        "FISCYEAR": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "Fiscal year"
+        },
+        "DATEFROM": {
+          "type": "cds.Date",
+          "@EndUserText.label": "Valid from"
+        },
+        "DATETO": {
+          "type": "cds.Date",
+          "@EndUserText.label": "Valid to"
+        },
+        "FISCQRT1": {
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Fiscal Quarter"
+        }
+      }
+    }
+  }
+}

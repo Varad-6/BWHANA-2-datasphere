@@ -1,131 +1,1582 @@
 [
   {
-    "$schema": "https://sap.com/csn/v1",
+    "$version": "2.0",
     "meta": {
       "creator": "BW4HANA-Datasphere-Migration-Accelerator",
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     "definitions": {
-      "V_ZAPI_PAYMENT_ADVICE_SRV_0001_TO_ZAPS_EXT_DEP_INVENTORY_SRV_0001": {
+      "V_ZBW_EKPO_TO_ZAIS_EKPO": {
         "kind": "entity",
-        "@EndUserText.label": "View for TR_ZAPI_PAYMENT_AD_TO_ZAPS_EXT_DEP_IN (ZAPI_PAYMENT_ADVICE_SRV_0001 -> ZAPS_EXT_DEP_INVENTORY_SRV_0001)",
+        "@EndUserText.label": "View for TR_ZBW_EKPO_ZAIS_EKPO (ZBW_EKPO -> ZAIS_EKPO)",
         "@Analytics.dataCategory": "#CUBE",
         "elements": {
-          "OBJECT_ID": {
+          "EBELN": {
+            "type": "cds.String",
+            "length": 11,
+            "@EndUserText.label": "EBELN",
+            "key": true
+          },
+          "AEDAT": {
+            "type": "cds.String",
+            "length": 10,
+            "@EndUserText.label": "AEDAT"
+          },
+          "EMATN": {
+            "type": "cds.String",
+            "length": 18,
+            "@EndUserText.label": "EMATN"
+          },
+          "WERKS": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "WERKS"
+          },
+          "KTMNG": {
+            "type": "cds.Decimal",
+            "precision": 8,
+            "scale": 3,
+            "@EndUserText.label": "KTMNG",
+            "@Analytics.measure": true,
+            "@Aggregation.default": "#SUM"
+          },
+          "MENGE": {
+            "type": "cds.Decimal",
+            "precision": 8,
+            "scale": 3,
+            "@EndUserText.label": "MENGE",
+            "@Analytics.measure": true,
+            "@Aggregation.default": "#SUM"
+          },
+          "MEINS": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "MEINS"
+          },
+          "BPRME": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "BPRME"
+          },
+          "BSTYP": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "BSTYP"
+          },
+          "BSART": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "BSART"
+          },
+          "SPRAS": {
+            "type": "cds.String",
+            "length": 1,
+            "@EndUserText.label": "SPRAS"
+          },
+          "ZTERM": {
+            "type": "cds.Integer",
+            "@EndUserText.label": "ZTERM"
+          },
+          "EBELP": {
+            "type": "cds.Integer",
+            "@EndUserText.label": "EBELP",
+            "key": true
+          },
+          "0RECORDMODE": {
             "type": "cds.String",
             "length": 30,
-            "@EndUserText.label": "OBJECT_ID"
-          },
-          "AMOUNT": {
-            "type": "cds.Decimal",
-            "precision": 17,
-            "scale": 2,
-            "@EndUserText.label": "AMOUNT"
+            "@EndUserText.label": "0RECORDMODE"
           }
         },
-        "query": "SELECT\n    \"OBJECT_ID\" AS \"OBJECT_ID\",\n    CASE WHEN AMOUNT > 0 THEN AMOUNT ELSE 0 END AS \"AMOUNT\"\nFROM \"ZAPI_PAYMENT_ADVICE_SRV_0001\"",
+        "query": {
+          "SELECT": {
+            "from": {
+              "ref": [
+                "ZBW_EKPO"
+              ]
+            },
+            "columns": [
+              {
+                "ref": [
+                  "EBELN"
+                ]
+              },
+              {
+                "ref": [
+                  "AEDAT"
+                ]
+              },
+              {
+                "ref": [
+                  "EMATN"
+                ]
+              },
+              {
+                "ref": [
+                  "WERKS"
+                ]
+              },
+              {
+                "ref": [
+                  "KTMNG"
+                ]
+              },
+              {
+                "ref": [
+                  "MENGE"
+                ]
+              },
+              {
+                "ref": [
+                  "MEINS"
+                ]
+              },
+              {
+                "ref": [
+                  "BPRME"
+                ]
+              },
+              {
+                "ref": [
+                  "BSTYP"
+                ]
+              },
+              {
+                "ref": [
+                  "BSART"
+                ]
+              },
+              {
+                "ref": [
+                  "SPRAS"
+                ]
+              },
+              {
+                "ref": [
+                  "ZTERM"
+                ]
+              },
+              {
+                "ref": [
+                  "EBELP"
+                ]
+              },
+              {
+                "val": "",
+                "as": "0RECORDMODE"
+              }
+            ]
+          }
+        },
         "migration_metadata": {
-          "tran_id": "TR_ZAPI_PAYMENT_AD_TO_ZAPS_EXT_DEP_IN",
-          "rule_type": "FORMULA",
+          "tran_id": "TR_ZBW_EKPO_ZAIS_EKPO",
+          "rule_type": "DIRECT",
           "warnings": []
         }
       }
     }
   },
   {
-    "$schema": "https://sap.com/csn/v1",
+    "$version": "2.0",
     "meta": {
       "creator": "BW4HANA-Datasphere-Migration-Accelerator",
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     "definitions": {
-      "V_ZAPS_DATA_SOURCE_EXTENSION_SRV_0001_TO_ZSBLE_BADI_CTX_REGISTRY_SRV_0001": {
+      "V_ZAIS_ZEKPO_TO_ZAIS_EKPO": {
         "kind": "entity",
-        "@EndUserText.label": "View for TR_ZAPS_DATA_SOURC_TO_ZSBLE_BADI_CTX_ (ZAPS_DATA_SOURCE_EXTENSION_SRV_0001 -> ZSBLE_BADI_CTX_REGISTRY_SRV_0001)",
+        "@EndUserText.label": "View for TR_ZAIS_ZEKPO_ZAIS_EKPO (ZAIS_ZEKPO -> ZAIS_EKPO)",
         "@Analytics.dataCategory": "#CUBE",
         "elements": {
-          "OBJECT_ID": {
+          "EBELN": {
+            "type": "cds.String",
+            "length": 11,
+            "@EndUserText.label": "EBELN",
+            "key": true
+          },
+          "EBELP": {
+            "type": "cds.Integer",
+            "@EndUserText.label": "EBELP",
+            "key": true
+          },
+          "EMATN": {
+            "type": "cds.String",
+            "length": 18,
+            "@EndUserText.label": "EMATN"
+          },
+          "WERKS": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "WERKS"
+          },
+          "KTMNG": {
+            "type": "cds.Decimal",
+            "precision": 8,
+            "scale": 3,
+            "@EndUserText.label": "KTMNG",
+            "@Analytics.measure": true,
+            "@Aggregation.default": "#SUM"
+          },
+          "MENGE": {
+            "type": "cds.Decimal",
+            "precision": 8,
+            "scale": 3,
+            "@EndUserText.label": "MENGE",
+            "@Analytics.measure": true,
+            "@Aggregation.default": "#SUM"
+          },
+          "MEINS": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "MEINS"
+          },
+          "BPRME": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "BPRME"
+          },
+          "BSTYP": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "BSTYP"
+          },
+          "BSART": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "BSART"
+          },
+          "SPRAS": {
+            "type": "cds.String",
+            "length": 1,
+            "@EndUserText.label": "SPRAS"
+          },
+          "ZTERM": {
+            "type": "cds.Integer",
+            "@EndUserText.label": "ZTERM"
+          },
+          "0RECORDMODE": {
             "type": "cds.String",
             "length": 30,
-            "@EndUserText.label": "OBJECT_ID"
-          },
-          "AMOUNT": {
-            "type": "cds.Decimal",
-            "precision": 17,
-            "scale": 2,
-            "@EndUserText.label": "AMOUNT"
+            "@EndUserText.label": "0RECORDMODE"
           }
         },
-        "query": "SELECT\n    \"OBJECT_ID\" AS \"OBJECT_ID\",\n    CASE WHEN AMOUNT > 0 THEN AMOUNT ELSE 0 END AS \"AMOUNT\"\nFROM \"ZAPS_DATA_SOURCE_EXTENSION_SRV_0001\"",
+        "query": {
+          "SELECT": {
+            "from": {
+              "ref": [
+                "ZAIS_ZEKPO"
+              ]
+            },
+            "columns": [
+              {
+                "ref": [
+                  "EBELN"
+                ]
+              },
+              {
+                "ref": [
+                  "EBELP"
+                ]
+              },
+              {
+                "ref": [
+                  "EMATN"
+                ]
+              },
+              {
+                "ref": [
+                  "WERKS"
+                ]
+              },
+              {
+                "ref": [
+                  "KTMNG"
+                ]
+              },
+              {
+                "ref": [
+                  "MENGE"
+                ]
+              },
+              {
+                "ref": [
+                  "MEINS"
+                ]
+              },
+              {
+                "ref": [
+                  "BPRME"
+                ]
+              },
+              {
+                "ref": [
+                  "BSTYP"
+                ]
+              },
+              {
+                "ref": [
+                  "BSART"
+                ]
+              },
+              {
+                "ref": [
+                  "SPRAS"
+                ]
+              },
+              {
+                "ref": [
+                  "ZTERM"
+                ]
+              },
+              {
+                "val": "",
+                "as": "0RECORDMODE"
+              }
+            ]
+          }
+        },
         "migration_metadata": {
-          "tran_id": "TR_ZAPS_DATA_SOURC_TO_ZSBLE_BADI_CTX_",
-          "rule_type": "FORMULA",
+          "tran_id": "TR_ZAIS_ZEKPO_ZAIS_EKPO",
+          "rule_type": "DIRECT",
           "warnings": []
         }
       }
     }
   },
   {
-    "$schema": "https://sap.com/csn/v1",
+    "$version": "2.0",
     "meta": {
       "creator": "BW4HANA-Datasphere-Migration-Accelerator",
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     "definitions": {
-      "V_ZCDS_INPUT_PARAM_CDS_0001_TO_ZAPS_CUSTOM_FIELD_MAINTENANCE_SRV_0001": {
+      "V_ZAIS_ZEKPO_TO_ZBW_EKPO": {
         "kind": "entity",
-        "@EndUserText.label": "View for TR_ZCDS_INPUT_PARA_TO_ZAPS_CUSTOM_FIE (ZCDS_INPUT_PARAM_CDS_0001 -> ZAPS_CUSTOM_FIELD_MAINTENANCE_SRV_0001)",
+        "@EndUserText.label": "View for TR_ZAIS_ZEKPO_ZBW_EKPO (ZAIS_ZEKPO -> ZBW_EKPO)",
         "@Analytics.dataCategory": "#CUBE",
         "elements": {
-          "OBJECT_ID": {
+          "EBELN": {
+            "type": "cds.String",
+            "length": 11,
+            "@EndUserText.label": "EBELN",
+            "key": true
+          },
+          "EMATN": {
+            "type": "cds.String",
+            "length": 18,
+            "@EndUserText.label": "EMATN"
+          },
+          "WERKS": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "WERKS"
+          },
+          "KTMNG": {
+            "type": "cds.Decimal",
+            "precision": 8,
+            "scale": 3,
+            "@EndUserText.label": "KTMNG",
+            "@Analytics.measure": true,
+            "@Aggregation.default": "#SUM"
+          },
+          "MENGE": {
+            "type": "cds.Decimal",
+            "precision": 8,
+            "scale": 3,
+            "@EndUserText.label": "MENGE",
+            "@Analytics.measure": true,
+            "@Aggregation.default": "#SUM"
+          },
+          "MEINS": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "MEINS"
+          },
+          "BPRME": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "BPRME"
+          },
+          "BSTYP": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "BSTYP"
+          },
+          "BSART": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "BSART"
+          },
+          "SPRAS": {
+            "type": "cds.String",
+            "length": 1,
+            "@EndUserText.label": "SPRAS"
+          },
+          "ZTERM": {
+            "type": "cds.Integer",
+            "@EndUserText.label": "ZTERM"
+          },
+          "EBELP": {
+            "type": "cds.Integer",
+            "@EndUserText.label": "EBELP",
+            "key": true
+          },
+          "0RECORDMODE": {
             "type": "cds.String",
             "length": 30,
-            "@EndUserText.label": "OBJECT_ID"
-          },
-          "AMOUNT": {
-            "type": "cds.Decimal",
-            "precision": 17,
-            "scale": 2,
-            "@EndUserText.label": "AMOUNT"
+            "@EndUserText.label": "0RECORDMODE"
           }
         },
-        "query": "SELECT\n    \"OBJECT_ID\" AS \"OBJECT_ID\",\n    CASE WHEN AMOUNT > 0 THEN AMOUNT ELSE 0 END AS \"AMOUNT\"\nFROM \"ZCDS_INPUT_PARAM_CDS_0001\"",
+        "query": {
+          "SELECT": {
+            "from": {
+              "ref": [
+                "ZAIS_ZEKPO"
+              ]
+            },
+            "columns": [
+              {
+                "ref": [
+                  "EBELN"
+                ]
+              },
+              {
+                "ref": [
+                  "EMATN"
+                ]
+              },
+              {
+                "ref": [
+                  "WERKS"
+                ]
+              },
+              {
+                "ref": [
+                  "KTMNG"
+                ]
+              },
+              {
+                "ref": [
+                  "MENGE"
+                ]
+              },
+              {
+                "ref": [
+                  "MEINS"
+                ]
+              },
+              {
+                "ref": [
+                  "BPRME"
+                ]
+              },
+              {
+                "ref": [
+                  "BSTYP"
+                ]
+              },
+              {
+                "ref": [
+                  "BSART"
+                ]
+              },
+              {
+                "ref": [
+                  "SPRAS"
+                ]
+              },
+              {
+                "ref": [
+                  "ZTERM"
+                ]
+              },
+              {
+                "ref": [
+                  "EBELP"
+                ]
+              },
+              {
+                "val": "",
+                "as": "0RECORDMODE"
+              }
+            ]
+          }
+        },
         "migration_metadata": {
-          "tran_id": "TR_ZCDS_INPUT_PARA_TO_ZAPS_CUSTOM_FIE",
-          "rule_type": "FORMULA",
+          "tran_id": "TR_ZAIS_ZEKPO_ZBW_EKPO",
+          "rule_type": "DIRECT",
           "warnings": []
         }
       }
     }
   },
   {
-    "$schema": "https://sap.com/csn/v1",
+    "$version": "2.0",
     "meta": {
       "creator": "BW4HANA-Datasphere-Migration-Accelerator",
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     "definitions": {
-      "V_ZFIRST_CDS_CDS_0001_TO_ZUI_SCLG_IMPLEMENTATION_0001": {
+      "V_ZAIS_ZEKPO_TO_ZBW_EKPO1": {
         "kind": "entity",
-        "@EndUserText.label": "View for TR_ZFIRST_CDS_CDS__TO_ZUI_SCLG_IMPLEM (ZFIRST_CDS_CDS_0001 -> ZUI_SCLG_IMPLEMENTATION_0001)",
+        "@EndUserText.label": "View for TR_ZAIS_ZEKPO_ZBW_EKPO1 (ZAIS_ZEKPO -> ZBW_EKPO1)",
         "@Analytics.dataCategory": "#CUBE",
         "elements": {
-          "OBJECT_ID": {
+          "EBELN": {
+            "type": "cds.String",
+            "length": 11,
+            "@EndUserText.label": "EBELN",
+            "key": true
+          },
+          "EMATN": {
+            "type": "cds.String",
+            "length": 18,
+            "@EndUserText.label": "EMATN"
+          },
+          "WERKS": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "WERKS"
+          },
+          "KTMNG": {
+            "type": "cds.Decimal",
+            "precision": 8,
+            "scale": 3,
+            "@EndUserText.label": "KTMNG",
+            "@Analytics.measure": true,
+            "@Aggregation.default": "#SUM"
+          },
+          "MENGE": {
+            "type": "cds.Decimal",
+            "precision": 8,
+            "scale": 3,
+            "@EndUserText.label": "MENGE",
+            "@Analytics.measure": true,
+            "@Aggregation.default": "#SUM"
+          },
+          "MEINS": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "MEINS"
+          },
+          "BPRME": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "BPRME"
+          },
+          "BSTYP": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "BSTYP"
+          },
+          "BSART": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "BSART"
+          },
+          "SPRAS": {
+            "type": "cds.String",
+            "length": 1,
+            "@EndUserText.label": "SPRAS"
+          },
+          "ZTERM": {
+            "type": "cds.Integer",
+            "@EndUserText.label": "ZTERM"
+          },
+          "EBELP": {
+            "type": "cds.Integer",
+            "@EndUserText.label": "EBELP",
+            "key": true
+          }
+        },
+        "query": {
+          "SELECT": {
+            "from": {
+              "ref": [
+                "ZAIS_ZEKPO"
+              ]
+            },
+            "columns": [
+              {
+                "ref": [
+                  "EBELN"
+                ]
+              },
+              {
+                "ref": [
+                  "EMATN"
+                ]
+              },
+              {
+                "ref": [
+                  "WERKS"
+                ]
+              },
+              {
+                "ref": [
+                  "KTMNG"
+                ]
+              },
+              {
+                "ref": [
+                  "MENGE"
+                ]
+              },
+              {
+                "ref": [
+                  "MEINS"
+                ]
+              },
+              {
+                "ref": [
+                  "BPRME"
+                ]
+              },
+              {
+                "ref": [
+                  "BSTYP"
+                ]
+              },
+              {
+                "ref": [
+                  "BSART"
+                ]
+              },
+              {
+                "ref": [
+                  "SPRAS"
+                ]
+              },
+              {
+                "ref": [
+                  "ZTERM"
+                ]
+              },
+              {
+                "ref": [
+                  "EBELP"
+                ]
+              }
+            ]
+          }
+        },
+        "migration_metadata": {
+          "tran_id": "TR_ZAIS_ZEKPO_ZBW_EKPO1",
+          "rule_type": "DIRECT",
+          "warnings": []
+        }
+      }
+    }
+  },
+  {
+    "$version": "2.0",
+    "meta": {
+      "creator": "BW4HANA-Datasphere-Migration-Accelerator",
+      "version": "2.0.0"
+    },
+    "definitions": {
+      "V_ZBW_EKPO1_TO_ZBW_EKPO": {
+        "kind": "entity",
+        "@EndUserText.label": "View for TR_ZBW_EKPO1_ZBW_EKPO (ZBW_EKPO1 -> ZBW_EKPO)",
+        "@Analytics.dataCategory": "#CUBE",
+        "elements": {
+          "EBELN": {
+            "type": "cds.String",
+            "length": 11,
+            "@EndUserText.label": "EBELN",
+            "key": true
+          },
+          "EMATN": {
+            "type": "cds.String",
+            "length": 18,
+            "@EndUserText.label": "EMATN"
+          },
+          "WERKS": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "WERKS"
+          },
+          "KTMNG": {
+            "type": "cds.Decimal",
+            "precision": 8,
+            "scale": 3,
+            "@EndUserText.label": "KTMNG",
+            "@Analytics.measure": true,
+            "@Aggregation.default": "#SUM"
+          },
+          "MENGE": {
+            "type": "cds.Decimal",
+            "precision": 8,
+            "scale": 3,
+            "@EndUserText.label": "MENGE",
+            "@Analytics.measure": true,
+            "@Aggregation.default": "#SUM"
+          },
+          "MEINS": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "MEINS"
+          },
+          "BPRME": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "BPRME"
+          },
+          "BSTYP": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "BSTYP"
+          },
+          "BSART": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "BSART"
+          },
+          "SPRAS": {
+            "type": "cds.String",
+            "length": 1,
+            "@EndUserText.label": "SPRAS"
+          },
+          "ZTERM": {
+            "type": "cds.Integer",
+            "@EndUserText.label": "ZTERM"
+          },
+          "EBELP": {
+            "type": "cds.Integer",
+            "@EndUserText.label": "EBELP",
+            "key": true
+          },
+          "0RECORDMODE": {
             "type": "cds.String",
             "length": 30,
-            "@EndUserText.label": "OBJECT_ID"
+            "@EndUserText.label": "0RECORDMODE"
+          }
+        },
+        "query": {
+          "SELECT": {
+            "from": {
+              "ref": [
+                "ZBW_EKPO1"
+              ]
+            },
+            "columns": [
+              {
+                "ref": [
+                  "EBELN"
+                ]
+              },
+              {
+                "ref": [
+                  "EMATN"
+                ]
+              },
+              {
+                "ref": [
+                  "WERKS"
+                ]
+              },
+              {
+                "ref": [
+                  "KTMNG"
+                ]
+              },
+              {
+                "ref": [
+                  "MENGE"
+                ]
+              },
+              {
+                "ref": [
+                  "MEINS"
+                ]
+              },
+              {
+                "ref": [
+                  "BPRME"
+                ]
+              },
+              {
+                "ref": [
+                  "BSTYP"
+                ]
+              },
+              {
+                "ref": [
+                  "BSART"
+                ]
+              },
+              {
+                "ref": [
+                  "SPRAS"
+                ]
+              },
+              {
+                "ref": [
+                  "ZTERM"
+                ]
+              },
+              {
+                "ref": [
+                  "EBELP"
+                ]
+              },
+              {
+                "val": "",
+                "as": "0RECORDMODE"
+              }
+            ]
+          }
+        },
+        "migration_metadata": {
+          "tran_id": "TR_ZBW_EKPO1_ZBW_EKPO",
+          "rule_type": "DIRECT",
+          "warnings": []
+        }
+      }
+    }
+  },
+  {
+    "$version": "2.0",
+    "meta": {
+      "creator": "BW4HANA-Datasphere-Migration-Accelerator",
+      "version": "2.0.0"
+    },
+    "definitions": {
+      "V_EKPO_ITEM_TO_ZINFO_EKPO": {
+        "kind": "entity",
+        "@EndUserText.label": "View for TR_EKPO_ITEM_ZINFO_EKPO (EKPO_ITEM -> ZINFO_EKPO)",
+        "@Analytics.dataCategory": "#CUBE",
+        "elements": {
+          "EBELN": {
+            "type": "cds.String",
+            "length": 11,
+            "@EndUserText.label": "EBELN",
+            "key": true
+          },
+          "EBELP": {
+            "type": "cds.Integer",
+            "@EndUserText.label": "EBELP",
+            "key": true
+          },
+          "MATNR": {
+            "type": "cds.String",
+            "length": 18,
+            "@EndUserText.label": "MATNR"
+          },
+          "BUKRS": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "BUKRS"
+          },
+          "WERKS": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "WERKS"
+          },
+          "LGORT": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "LGORT"
+          },
+          "MATKL": {
+            "type": "cds.String",
+            "length": 8,
+            "@EndUserText.label": "MATKL"
+          },
+          "INFNR": {
+            "type": "cds.String",
+            "length": 11,
+            "@EndUserText.label": "INFNR"
+          },
+          "MENGE": {
+            "type": "cds.Decimal",
+            "precision": 7,
+            "scale": 2,
+            "@EndUserText.label": "MENGE",
+            "@Analytics.measure": true,
+            "@Aggregation.default": "#SUM"
+          },
+          "MEINS": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "MEINS"
+          },
+          "PEINH": {
+            "type": "cds.Integer",
+            "@EndUserText.label": "PEINH"
+          },
+          "NETWR": {
+            "type": "cds.Decimal",
+            "precision": 12,
+            "scale": 2,
+            "@EndUserText.label": "NETWR",
+            "@Analytics.measure": true,
+            "@Aggregation.default": "#SUM"
+          },
+          "BRTWR": {
+            "type": "cds.Decimal",
+            "precision": 12,
+            "scale": 2,
+            "@EndUserText.label": "BRTWR",
+            "@Analytics.measure": true,
+            "@Aggregation.default": "#SUM"
+          }
+        },
+        "query": {
+          "SELECT": {
+            "from": {
+              "ref": [
+                "EKPO_ITEM"
+              ]
+            },
+            "columns": [
+              {
+                "ref": [
+                  "EBELN"
+                ]
+              },
+              {
+                "ref": [
+                  "EBELP"
+                ]
+              },
+              {
+                "ref": [
+                  "MATNR"
+                ]
+              },
+              {
+                "ref": [
+                  "BUKRS"
+                ]
+              },
+              {
+                "ref": [
+                  "WERKS"
+                ]
+              },
+              {
+                "ref": [
+                  "LGORT"
+                ]
+              },
+              {
+                "ref": [
+                  "MATKL"
+                ]
+              },
+              {
+                "ref": [
+                  "INFNR"
+                ]
+              },
+              {
+                "ref": [
+                  "MENGE"
+                ]
+              },
+              {
+                "ref": [
+                  "MEINS"
+                ]
+              },
+              {
+                "ref": [
+                  "PEINH"
+                ]
+              },
+              {
+                "ref": [
+                  "NETWR"
+                ]
+              },
+              {
+                "ref": [
+                  "BRTWR"
+                ]
+              }
+            ]
+          }
+        },
+        "migration_metadata": {
+          "tran_id": "TR_EKPO_ITEM_ZINFO_EKPO",
+          "rule_type": "DIRECT",
+          "warnings": []
+        }
+      }
+    }
+  },
+  {
+    "$version": "2.0",
+    "meta": {
+      "creator": "BW4HANA-Datasphere-Migration-Accelerator",
+      "version": "2.0.0"
+    },
+    "definitions": {
+      "V_ZINFO_EKPO_TO_ZBW_POIT": {
+        "kind": "entity",
+        "@EndUserText.label": "View for TR_ZINFO_EKPO_ZBW_POIT (ZINFO_EKPO -> ZBW_POIT)",
+        "@Analytics.dataCategory": "#CUBE",
+        "elements": {
+          "EBELN": {
+            "type": "cds.String",
+            "length": 11,
+            "@EndUserText.label": "EBELN",
+            "key": true
+          },
+          "EBELP": {
+            "type": "cds.Integer",
+            "@EndUserText.label": "EBELP",
+            "key": true
+          },
+          "MATNR": {
+            "type": "cds.String",
+            "length": 18,
+            "@EndUserText.label": "MATNR"
+          },
+          "BUKRS": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "BUKRS"
+          },
+          "WERKS": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "WERKS"
+          },
+          "LGORT": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "LGORT"
+          },
+          "MATKL": {
+            "type": "cds.String",
+            "length": 8,
+            "@EndUserText.label": "MATKL"
+          },
+          "INFNR": {
+            "type": "cds.String",
+            "length": 11,
+            "@EndUserText.label": "INFNR"
+          },
+          "MENGE": {
+            "type": "cds.Decimal",
+            "precision": 7,
+            "scale": 2,
+            "@EndUserText.label": "MENGE",
+            "@Analytics.measure": true,
+            "@Aggregation.default": "#SUM"
+          },
+          "MEINS": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "MEINS"
+          },
+          "PEINH": {
+            "type": "cds.Integer",
+            "@EndUserText.label": "PEINH"
+          },
+          "NETWR": {
+            "type": "cds.Decimal",
+            "precision": 12,
+            "scale": 2,
+            "@EndUserText.label": "NETWR",
+            "@Analytics.measure": true,
+            "@Aggregation.default": "#SUM"
+          },
+          "BRTWR": {
+            "type": "cds.Decimal",
+            "precision": 12,
+            "scale": 2,
+            "@EndUserText.label": "BRTWR",
+            "@Analytics.measure": true,
+            "@Aggregation.default": "#SUM"
+          },
+          "0RECORDMODE": {
+            "type": "cds.String",
+            "length": 30,
+            "@EndUserText.label": "0RECORDMODE"
+          }
+        },
+        "query": {
+          "SELECT": {
+            "from": {
+              "ref": [
+                "ZINFO_EKPO"
+              ]
+            },
+            "columns": [
+              {
+                "ref": [
+                  "EBELN"
+                ]
+              },
+              {
+                "ref": [
+                  "EBELP"
+                ]
+              },
+              {
+                "ref": [
+                  "MATNR"
+                ]
+              },
+              {
+                "ref": [
+                  "BUKRS"
+                ]
+              },
+              {
+                "ref": [
+                  "WERKS"
+                ]
+              },
+              {
+                "ref": [
+                  "LGORT"
+                ]
+              },
+              {
+                "ref": [
+                  "MATKL"
+                ]
+              },
+              {
+                "ref": [
+                  "INFNR"
+                ]
+              },
+              {
+                "ref": [
+                  "MENGE"
+                ]
+              },
+              {
+                "ref": [
+                  "MEINS"
+                ]
+              },
+              {
+                "ref": [
+                  "PEINH"
+                ]
+              },
+              {
+                "ref": [
+                  "NETWR"
+                ]
+              },
+              {
+                "ref": [
+                  "BRTWR"
+                ]
+              },
+              {
+                "val": "",
+                "as": "0RECORDMODE"
+              }
+            ]
+          }
+        },
+        "migration_metadata": {
+          "tran_id": "TR_ZINFO_EKPO_ZBW_POIT",
+          "rule_type": "DIRECT",
+          "warnings": []
+        }
+      }
+    }
+  },
+  {
+    "$version": "2.0",
+    "meta": {
+      "creator": "BW4HANA-Datasphere-Migration-Accelerator",
+      "version": "2.0.0"
+    },
+    "definitions": {
+      "V_ZSAM_EBAN_DS_TO_ZSAM_PR_IS01": {
+        "kind": "entity",
+        "@EndUserText.label": "View for TR_ZSAM_EBAN_DS_ZSAM_PR_IS01 (ZSAM_EBAN_DS -> ZSAM_PR_IS01)",
+        "@Analytics.dataCategory": "#CUBE",
+        "elements": {
+          "BANFN": {
+            "type": "cds.String",
+            "length": 10,
+            "@EndUserText.label": "BANFN",
+            "key": true
+          },
+          "BNFPO": {
+            "type": "cds.String",
+            "length": 5,
+            "@EndUserText.label": "BNFPO",
+            "key": true
+          },
+          "BSART": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "BSART"
+          },
+          "MATNR": {
+            "type": "cds.String",
+            "length": 18,
+            "@EndUserText.label": "MATNR"
+          },
+          "TXZ01": {
+            "type": "cds.String",
+            "length": 40,
+            "@EndUserText.label": "TXZ01"
+          },
+          "MENGE": {
+            "type": "cds.Decimal",
+            "precision": 13,
+            "scale": 3,
+            "@EndUserText.label": "MENGE",
+            "@Analytics.measure": true,
+            "@Aggregation.default": "#SUM"
+          },
+          "MEINS": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "MEINS"
+          },
+          "WERKS": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "WERKS"
+          },
+          "LFDAT": {
+            "type": "cds.Date",
+            "@EndUserText.label": "LFDAT"
+          },
+          "AFNAM": {
+            "type": "cds.String",
+            "length": 12,
+            "@EndUserText.label": "AFNAM"
+          },
+          "EKGRP": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "EKGRP"
+          }
+        },
+        "query": {
+          "SELECT": {
+            "from": {
+              "ref": [
+                "ZSAM_EBAN_DS"
+              ]
+            },
+            "columns": [
+              {
+                "ref": [
+                  "BANFN"
+                ]
+              },
+              {
+                "ref": [
+                  "BNFPO"
+                ]
+              },
+              {
+                "ref": [
+                  "BSART"
+                ]
+              },
+              {
+                "ref": [
+                  "MATNR"
+                ]
+              },
+              {
+                "ref": [
+                  "TXZ01"
+                ]
+              },
+              {
+                "ref": [
+                  "MENGE"
+                ]
+              },
+              {
+                "ref": [
+                  "MEINS"
+                ]
+              },
+              {
+                "ref": [
+                  "WERKS"
+                ]
+              },
+              {
+                "ref": [
+                  "LFDAT"
+                ]
+              },
+              {
+                "ref": [
+                  "AFNAM"
+                ]
+              },
+              {
+                "ref": [
+                  "EKGRP"
+                ]
+              }
+            ]
+          }
+        },
+        "migration_metadata": {
+          "tran_id": "TR_ZSAM_EBAN_DS_ZSAM_PR_IS01",
+          "rule_type": "DIRECT",
+          "warnings": []
+        }
+      }
+    }
+  },
+  {
+    "$version": "2.0",
+    "meta": {
+      "creator": "BW4HANA-Datasphere-Migration-Accelerator",
+      "version": "2.0.0"
+    },
+    "definitions": {
+      "V_ZSAM_PR_IS01_TO_ZSAM_PR01": {
+        "kind": "entity",
+        "@EndUserText.label": "View for TR_ZSAM_PR_IS01_ZSAM_PR01 (ZSAM_PR_IS01 -> ZSAM_PR01)",
+        "@Analytics.dataCategory": "#CUBE",
+        "elements": {
+          "BANFN": {
+            "type": "cds.String",
+            "length": 10,
+            "@EndUserText.label": "BANFN",
+            "key": true
+          },
+          "BNFPO": {
+            "type": "cds.String",
+            "length": 5,
+            "@EndUserText.label": "BNFPO",
+            "key": true
+          },
+          "BSART": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "BSART"
+          },
+          "MATNR": {
+            "type": "cds.String",
+            "length": 18,
+            "@EndUserText.label": "MATNR"
+          },
+          "TXZ01": {
+            "type": "cds.String",
+            "length": 40,
+            "@EndUserText.label": "TXZ01"
+          },
+          "MENGE": {
+            "type": "cds.Decimal",
+            "precision": 13,
+            "scale": 3,
+            "@EndUserText.label": "MENGE",
+            "@Analytics.measure": true,
+            "@Aggregation.default": "#SUM"
+          },
+          "MEINS": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "MEINS"
+          },
+          "WERKS": {
+            "type": "cds.String",
+            "length": 4,
+            "@EndUserText.label": "WERKS"
+          },
+          "LFDAT": {
+            "type": "cds.Date",
+            "@EndUserText.label": "LFDAT"
+          },
+          "AFNAM": {
+            "type": "cds.String",
+            "length": 12,
+            "@EndUserText.label": "AFNAM"
+          },
+          "EKGRP": {
+            "type": "cds.String",
+            "length": 3,
+            "@EndUserText.label": "EKGRP"
+          },
+          "0RECORDMODE": {
+            "type": "cds.String",
+            "length": 30,
+            "@EndUserText.label": "0RECORDMODE"
+          }
+        },
+        "query": {
+          "SELECT": {
+            "from": {
+              "ref": [
+                "ZSAM_PR_IS01"
+              ]
+            },
+            "columns": [
+              {
+                "ref": [
+                  "BANFN"
+                ]
+              },
+              {
+                "ref": [
+                  "BNFPO"
+                ]
+              },
+              {
+                "ref": [
+                  "BSART"
+                ]
+              },
+              {
+                "ref": [
+                  "MATNR"
+                ]
+              },
+              {
+                "ref": [
+                  "TXZ01"
+                ]
+              },
+              {
+                "ref": [
+                  "MENGE"
+                ]
+              },
+              {
+                "ref": [
+                  "MEINS"
+                ]
+              },
+              {
+                "ref": [
+                  "WERKS"
+                ]
+              },
+              {
+                "ref": [
+                  "LFDAT"
+                ]
+              },
+              {
+                "ref": [
+                  "AFNAM"
+                ]
+              },
+              {
+                "ref": [
+                  "EKGRP"
+                ]
+              },
+              {
+                "val": "",
+                "as": "0RECORDMODE"
+              }
+            ]
+          }
+        },
+        "migration_metadata": {
+          "tran_id": "TR_ZSAM_PR_IS01_ZSAM_PR01",
+          "rule_type": "DIRECT",
+          "warnings": []
+        }
+      }
+    }
+  },
+  {
+    "$version": "2.0",
+    "meta": {
+      "creator": "BW4HANA-Datasphere-Migration-Accelerator",
+      "version": "2.0.0"
+    },
+    "definitions": {
+      "V_ZSAM_SO_DS_TO_ZSAM_SO01": {
+        "kind": "entity",
+        "@EndUserText.label": "View for TR_ZSAM_SO_DS_ZSAM_SO01 (ZSAM_SO_DS -> ZSAM_SO01)",
+        "@Analytics.dataCategory": "#CUBE",
+        "elements": {
+          "ORDER_ID": {
+            "type": "cds.String",
+            "length": 10,
+            "@EndUserText.label": "ORDER_ID",
+            "key": true
+          },
+          "CUST_NAME": {
+            "type": "cds.String",
+            "length": 30,
+            "@EndUserText.label": "CUST_NAME"
+          },
+          "CITY": {
+            "type": "cds.String",
+            "length": 20,
+            "@EndUserText.label": "CITY"
           },
           "AMOUNT": {
             "type": "cds.Decimal",
-            "precision": 17,
+            "precision": 15,
             "scale": 2,
-            "@EndUserText.label": "AMOUNT"
+            "@EndUserText.label": "AMOUNT",
+            "@Analytics.measure": true,
+            "@Aggregation.default": "#SUM"
+          },
+          "CURRENCY": {
+            "type": "cds.String",
+            "length": 10,
+            "@EndUserText.label": "CURRENCY"
+          },
+          "0RECORDMODE": {
+            "type": "cds.String",
+            "length": 30,
+            "@EndUserText.label": "0RECORDMODE"
           }
         },
-        "query": "SELECT\n    \"OBJECT_ID\" AS \"OBJECT_ID\",\n    CASE WHEN AMOUNT > 0 THEN AMOUNT ELSE 0 END AS \"AMOUNT\"\nFROM \"ZFIRST_CDS_CDS_0001\"",
+        "query": {
+          "SELECT": {
+            "from": {
+              "ref": [
+                "ZSAM_SO_DS"
+              ]
+            },
+            "columns": [
+              {
+                "ref": [
+                  "ORDER_ID"
+                ]
+              },
+              {
+                "ref": [
+                  "CUST_NAME"
+                ]
+              },
+              {
+                "ref": [
+                  "CITY"
+                ]
+              },
+              {
+                "ref": [
+                  "AMOUNT"
+                ]
+              },
+              {
+                "ref": [
+                  "CURRENCY"
+                ]
+              },
+              {
+                "val": "",
+                "as": "0RECORDMODE"
+              }
+            ]
+          }
+        },
         "migration_metadata": {
-          "tran_id": "TR_ZFIRST_CDS_CDS__TO_ZUI_SCLG_IMPLEM",
-          "rule_type": "FORMULA",
+          "tran_id": "TR_ZSAM_SO_DS_ZSAM_SO01",
+          "rule_type": "DIRECT",
           "warnings": []
         }
       }

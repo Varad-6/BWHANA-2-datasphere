@@ -1,0 +1,214 @@
+{
+  "$schema": "https://sap.com/csn/v1",
+  "meta": {
+    "creator": "BW4HANA-Datasphere-Migration-Accelerator",
+    "version": "1.0.0"
+  },
+  "definitions": {
+    "ZBW_Q001": {
+      "kind": "entity",
+      "@EndUserText.label": "Purchase Query",
+      "@Analytics.dataCategory": "#CUBE",
+      "@Analytics.analyticModel": true,
+      "elements": {
+        "POAMOUNT": {
+          "type": "cds.Decimal",
+          "precision": 17,
+          "scale": 2,
+          "@EndUserText.label": "PO Amount",
+          "@Analytics.Measure": true,
+          "@Analytics.calculatedMeasure": "MENGE * 10"
+        },
+        "ROWCOUNT": {
+          "type": "cds.Decimal",
+          "precision": 17,
+          "scale": 2,
+          "@EndUserText.label": "Number of Records",
+          "@Analytics.Measure": true
+        },
+        "MENGE": {
+          "type": "cds.Decimal",
+          "precision": 7,
+          "scale": 2,
+          "@Semantics.quantity.unitOfMeasure": "MEINS",
+          "@EndUserText.label": "MENGE",
+          "@Analytics.Measure": true
+        },
+        "BUKRS": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "BUKRS",
+          "@Analytics.Dimension": true
+        },
+        "EBELN": {
+          "type": "cds.String",
+          "length": 11,
+          "@EndUserText.label": "EBELN",
+          "@Analytics.Dimension": true
+        },
+        "LGORT": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "LGORT",
+          "@Analytics.Dimension": true
+        },
+        "MATKL": {
+          "type": "cds.String",
+          "length": 8,
+          "@EndUserText.label": "MATKL",
+          "@Analytics.Dimension": true
+        },
+        "MATNR": {
+          "type": "cds.String",
+          "length": 18,
+          "@EndUserText.label": "MATNR",
+          "@Analytics.Dimension": true
+        },
+        "MEINS": {
+          "type": "cds.String",
+          "length": 255,
+          "@EndUserText.label": "MEINS",
+          "@Analytics.Dimension": true
+        },
+        "WERKS": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "WERKS",
+          "@Analytics.Dimension": true
+        }
+      },
+      "@Analytics.baseModel": "ZCP_EKPO"
+    },
+    "ZCP_EKPO": {
+      "kind": "entity",
+      "@EndUserText.label": "Purchase CP",
+      "@Analytics.dataCategory": "#CUBE",
+      "query": "WITH\n  \"U1\" AS (\n    SELECT\n      \"EBELN\",\n      \"MATNR\",\n      \"BUKRS\",\n      \"WERKS\",\n      \"LGORT\",\n      \"MATKL\",\n      \"INFNR\",\n      \"MENGE\",\n      \"MEINS\"\n    FROM \"ZBW_POIT\"\n  )\nSELECT *\nFROM \"U1\"",
+      "elements": {
+        "EBELN": {
+          "type": "cds.String",
+          "length": 11,
+          "@EndUserText.label": "EBELN"
+        },
+        "MATNR": {
+          "type": "cds.String",
+          "length": 18,
+          "@EndUserText.label": "MATNR"
+        },
+        "BUKRS": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "BUKRS"
+        },
+        "WERKS": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "WERKS"
+        },
+        "LGORT": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "LGORT"
+        },
+        "MATKL": {
+          "type": "cds.String",
+          "length": 8,
+          "@EndUserText.label": "MATKL"
+        },
+        "INFNR": {
+          "type": "cds.String",
+          "length": 11,
+          "@EndUserText.label": "INFNR"
+        },
+        "MENGE": {
+          "type": "cds.Decimal",
+          "precision": 7,
+          "scale": 2,
+          "@EndUserText.label": "MENGE",
+          "@Semantics.quantity.unitOfMeasure": "MEINS"
+        },
+        "MEINS": {
+          "type": "cds.String",
+          "length": 255,
+          "@EndUserText.label": "MEINS"
+        }
+      }
+    },
+    "ZBW_POIT": {
+      "kind": "entity",
+      "@EndUserText.label": "Purchanse line item",
+      "@Analytics.dataCategory": "#FACT",
+      "elements": {
+        "EBELN": {
+          "type": "cds.String",
+          "length": 11,
+          "@EndUserText.label": "EBELN",
+          "key": true
+        },
+        "EBELP": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "EBELP",
+          "key": true
+        },
+        "MATNR": {
+          "type": "cds.String",
+          "length": 18,
+          "@EndUserText.label": "MATNR"
+        },
+        "BUKRS": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "BUKRS"
+        },
+        "WERKS": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "WERKS"
+        },
+        "LGORT": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "LGORT"
+        },
+        "MATKL": {
+          "type": "cds.String",
+          "length": 8,
+          "@EndUserText.label": "MATKL"
+        },
+        "INFNR": {
+          "type": "cds.String",
+          "length": 11,
+          "@EndUserText.label": "INFNR"
+        },
+        "MENGE": {
+          "type": "cds.Decimal",
+          "precision": 7,
+          "scale": 2,
+          "@EndUserText.label": "MENGE",
+          "@Semantics.quantity.unitOfMeasure": "MEINS"
+        },
+        "MEINS": {
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "MEINS"
+        },
+        "PEINH": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "PEINH"
+        },
+        "NETWR": {
+          "type": "cds.Decimal",
+          "precision": 12,
+          "scale": 2,
+          "@EndUserText.label": "NETWR"
+        },
+        "BRTWR": {
+          "type": "cds.Decimal",
+          "precision": 12,
+          "scale": 2,
+          "@EndUserText.label": "BRTWR"
+        }
+      }
+    }
+  }
+}

@@ -1,315 +1,5155 @@
 {
-  "$schema": "https://sap.com/csn/v1",
+  "$version": "2.0",
   "meta": {
     "creator": "BW4HANA-Datasphere-Migration-Accelerator",
-    "version": "1.0.0"
+    "version": "2.0.0"
   },
   "definitions": {
-    "ZFAP_BANK_CHAIN_SRV_0001": {
+    "0AMODE": {
       "kind": "entity",
-      "@EndUserText.label": "FAP_BANK_CHAIN_SRV",
+      "@EndUserText.label": "Audit Mode",
       "@Analytics.dataCategory": "#DIMENSION",
       "elements": {
-        "ZFAP_BANK_CHAIN_SRV_0001": {
+        "0AMODE": {
           "key": true,
           "type": "cds.String",
-          "length": 10,
-          "@EndUserText.label": "FAP_BANK_CHAIN_SRV"
-        },
-        "BkChnBP": {
+          "length": 20,
+          "@EndUserText.label": "Audit Mode"
+        }
+      }
+    },
+    "0BPCDRVMBR": {
+      "kind": "entity",
+      "@EndUserText.label": "Driving member",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BPCDRVMBR": {
+          "key": true,
           "type": "cds.String",
-          "length": 10,
-          "@EndUserText.label": "BkChnBP"
+          "length": 32,
+          "@EndUserText.label": "Driving member",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
         },
-        "BankIdentification": {
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0BPCDRVMBR_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0BPCDRVMBR"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0BPCDRVMBR"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0BPCDRVMBR_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Driving member",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0BPCDRVMBR": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Driving member"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0BPCDRVMBRT": {
+      "kind": "entity",
+      "@EndUserText.label": "Driving member text",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BPCDRVMBRT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Driving member text",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0BPCDRVMBRT_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0BPCDRVMBRT"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0BPCDRVMBRT"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0BPCDRVMBRT_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Driving member text",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0BPCDRVMBRT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Driving member text"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0BPCINSTIDN": {
+      "kind": "entity",
+      "@EndUserText.label": "Instance identifier",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BPCINSTIDN": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Instance identifier",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0BPCINSTIDN_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0BPCINSTIDN"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0BPCINSTIDN"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0BPCINSTIDN_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Instance identifier",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0BPCINSTIDN": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Instance identifier"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0BPCINSTNM": {
+      "kind": "entity",
+      "@EndUserText.label": "Instance name",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BPCINSTNM": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Instance name",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0BPCINSTNM_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0BPCINSTNM"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0BPCINSTNM"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0BPCINSTNM_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Instance name",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0BPCINSTNM": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Instance name"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0BPCRGNFINF": {
+      "kind": "entity",
+      "@EndUserText.label": "BPC: BPF Activity FI",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BPCRGNFINF": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "BPC: BPF Activity FI",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0BPCRGNFINF_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0BPCRGNFINF"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0BPCRGNFINF"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0BPCRGNFINF_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for BPC: BPF Activity FI",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0BPCRGNFINF": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "BPC: BPF Activity FI"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0BPCRGNPDL": {
+      "kind": "entity",
+      "@EndUserText.label": "BPC: Activity P DLin",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BPCRGNPDL": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "BPC: Activity P DLin",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0BPCRGNPDL_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0BPCRGNPDL"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0BPCRGNPDL"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0BPCRGNPDL_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for BPC: Activity P DLin",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0BPCRGNPDL": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "BPC: Activity P DLin"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0BPCRGNPERF": {
+      "kind": "entity",
+      "@EndUserText.label": "Performer",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BPCRGNPERF": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Performer",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0BPCRGNPERF_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0BPCRGNPERF"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0BPCRGNPERF"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0BPCRGNPERF_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Performer",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0BPCRGNPERF": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Performer"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0BPCRGNPERU": {
+      "kind": "entity",
+      "@EndUserText.label": "Perform user",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BPCRGNPERU": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Perform user",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0BPCRGNPERU_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0BPCRGNPERU"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0BPCRGNPERU"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0BPCRGNPERU_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Perform user",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0BPCRGNPERU": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Perform user"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0BPCRGNRDL": {
+      "kind": "entity",
+      "@EndUserText.label": "BPC: Activity R DLin",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BPCRGNRDL": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "BPC: Activity R DLin",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0BPCRGNRDL_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0BPCRGNRDL"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0BPCRGNRDL"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0BPCRGNRDL_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for BPC: Activity R DLin",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0BPCRGNRDL": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "BPC: Activity R DLin"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0BPCRGNREVU": {
+      "kind": "entity",
+      "@EndUserText.label": "Review user",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BPCRGNREVU": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Review user",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0BPCRGNREVU_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0BPCRGNREVU"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0BPCRGNREVU"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0BPCRGNREVU_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Review user",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0BPCRGNREVU": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Review user"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0BPCRGNREVW": {
+      "kind": "entity",
+      "@EndUserText.label": "Reviewer",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BPCRGNREVW": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Reviewer",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0BPCRGNREVW_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0BPCRGNREVW"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0BPCRGNREVW"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0BPCRGNREVW_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Reviewer",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0BPCRGNREVW": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Reviewer"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0CALMONTH": {
+      "kind": "entity",
+      "@EndUserText.label": "Calendar Year/Month",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0CALMONTH": {
+          "key": true,
+          "type": "cds.String",
+          "length": 6,
+          "@EndUserText.label": "Calendar Year/Month",
+          "@Common.Text": {
+            "=": "_Text.TXTMD"
+          }
+        },
+        "CALYEAR": {
           "type": "cds.String",
           "length": 4,
-          "@EndUserText.label": "BankIdentification"
+          "@EndUserText.label": "Calendar Year"
         },
-        "BPLastNameSearchHelp": {
-          "type": "cds.String",
-          "length": 35,
-          "@EndUserText.label": "BPLastNameSearchHelp"
-        },
-        "BPFirstNameSearchHelp": {
-          "type": "cds.String",
-          "length": 35,
-          "@EndUserText.label": "BPFirstNameSearchHelp"
-        },
-        "BkChnCountryKeyOfRecipientBank": {
-          "type": "cds.String",
-          "length": 3,
-          "@EndUserText.label": "BkChnCountryKeyOfRecipientBank"
-        },
-        "CountryName": {
-          "type": "cds.String",
-          "length": 50,
-          "@EndUserText.label": "CountryName"
-        },
-        "BkChnBankKeyOfRecipientBank": {
-          "type": "cds.String",
-          "length": 15,
-          "@EndUserText.label": "BkChnBankKeyOfRecipientBank"
-        },
-        "BankName": {
-          "type": "cds.String",
-          "length": 60,
-          "@EndUserText.label": "BankName"
-        },
-        "BankAccount": {
-          "type": "cds.String",
-          "length": 18,
-          "@EndUserText.label": "BankAccount"
-        },
-        "BkChnAcctNumberAtRecipientBank": {
-          "type": "cds.String",
-          "length": 35,
-          "@EndUserText.label": "BkChnAcctNumberAtRecipientBank"
-        },
-        "BkChnBankAccountWithReference": {
-          "type": "cds.String",
-          "length": 35,
-          "@EndUserText.label": "BkChnBankAccountWithReference"
-        },
-        "PartnerBankIBAN": {
-          "type": "cds.String",
-          "length": 34,
-          "@EndUserText.label": "PartnerBankIBAN"
-        },
-        "BankControlKey": {
+        "CALMONTH2": {
           "type": "cds.String",
           "length": 2,
-          "@EndUserText.label": "BankControlKey"
+          "@EndUserText.label": "Calendar month"
         },
-        "BankAccountReferenceText": {
-          "type": "cds.String",
-          "length": 20,
-          "@EndUserText.label": "BankAccountReferenceText"
+        "NUMDAY": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "Number of Days"
         },
-        "BankCountryKey": {
-          "type": "cds.String",
-          "length": 3,
-          "@EndUserText.label": "BankCountryKey"
+        "NUMWDAY": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "Number of Workdays"
+        },
+        "DATEFROM": {
+          "type": "cds.Date",
+          "@EndUserText.label": "Valid from"
+        },
+        "DATETO": {
+          "type": "cds.Date",
+          "@EndUserText.label": "Valid to"
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0CALMONTH_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0CALMONTH"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0CALMONTH"
+              ]
+            }
+          ]
+        },
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0CALMONTH_HIER",
+          "on": [
+            {
+              "ref": [
+                "0CALMONTH"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0CALMONTH"
+              ]
+            }
+          ]
         }
       }
     },
-    "ZFAP_BANK_CHAIN_SRV_0001_TEXT": {
+    "0CALMONTH_TEXT": {
       "kind": "entity",
-      "@EndUserText.label": "Text for FAP_BANK_CHAIN_SRV",
+      "@EndUserText.label": "Text for Calendar Year/Month",
       "@Analytics.dataCategory": "#TEXT",
       "elements": {
-        "ZFAP_BANK_CHAIN_SRV_0001": {
+        "0CALMONTH": {
+          "key": true,
+          "type": "cds.String",
+          "length": 6,
+          "@EndUserText.label": "Calendar Year/Month"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTMD": {
+          "type": "cds.String",
+          "length": 60,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Medium Description"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0CALMONTH_HIER": {
+      "kind": "entity",
+      "@EndUserText.label": "Parent-Child Hierarchy for Calendar Year/Month",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
+      "elements": {
+        "HIER_NAME": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
+        },
+        "NODE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
+        },
+        "PARENT_ID": {
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
+        },
+        "0CALMONTH": {
+          "type": "cds.String",
+          "length": 6,
+          "@EndUserText.label": "Calendar Year/Month"
+        },
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
+        }
+      }
+    },
+    "0CALQUARTER": {
+      "kind": "entity",
+      "@EndUserText.label": "Cal. Year/Quarter",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0CALQUARTER": {
+          "key": true,
+          "type": "cds.String",
+          "length": 5,
+          "@EndUserText.label": "Cal. Year/Quarter",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "CALYEAR": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "Calendar Year"
+        },
+        "CALQUART1": {
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Quarter"
+        },
+        "NUMDAY": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "Number of Days"
+        },
+        "NUMWDAY": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "Number of Workdays"
+        },
+        "DATEFROM": {
+          "type": "cds.Date",
+          "@EndUserText.label": "Valid from"
+        },
+        "DATETO": {
+          "type": "cds.Date",
+          "@EndUserText.label": "Valid to"
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0CALQUARTER_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0CALQUARTER"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0CALQUARTER"
+              ]
+            }
+          ]
+        },
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0CALQUARTER_HIER",
+          "on": [
+            {
+              "ref": [
+                "0CALQUARTER"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0CALQUARTER"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0CALQUARTER_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Cal. Year/Quarter",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0CALQUARTER": {
+          "key": true,
+          "type": "cds.String",
+          "length": 5,
+          "@EndUserText.label": "Cal. Year/Quarter"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0CALQUARTER_HIER": {
+      "kind": "entity",
+      "@EndUserText.label": "Parent-Child Hierarchy for Cal. Year/Quarter",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
+      "elements": {
+        "HIER_NAME": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
+        },
+        "NODE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
+        },
+        "PARENT_ID": {
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
+        },
+        "0CALQUARTER": {
+          "type": "cds.String",
+          "length": 5,
+          "@EndUserText.label": "Cal. Year/Quarter"
+        },
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
+        }
+      }
+    },
+    "0CALWEEK": {
+      "kind": "entity",
+      "@EndUserText.label": "Calendar Year/Week",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0CALWEEK": {
+          "key": true,
+          "type": "cds.String",
+          "length": 6,
+          "@EndUserText.label": "Calendar Year/Week"
+        },
+        "NUMDAY": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "Number of Days"
+        },
+        "NUMWDAY": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "Number of Workdays"
+        },
+        "DATEFROM": {
+          "type": "cds.Date",
+          "@EndUserText.label": "Valid from"
+        },
+        "DATETO": {
+          "type": "cds.Date",
+          "@EndUserText.label": "Valid to"
+        },
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0CALWEEK_HIER",
+          "on": [
+            {
+              "ref": [
+                "0CALWEEK"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0CALWEEK"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0CALWEEK_HIER": {
+      "kind": "entity",
+      "@EndUserText.label": "Parent-Child Hierarchy for Calendar Year/Week",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
+      "elements": {
+        "HIER_NAME": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
+        },
+        "NODE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
+        },
+        "PARENT_ID": {
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
+        },
+        "0CALWEEK": {
+          "type": "cds.String",
+          "length": 6,
+          "@EndUserText.label": "Calendar Year/Week"
+        },
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
+        }
+      }
+    },
+    "0CALYEAR": {
+      "kind": "entity",
+      "@EndUserText.label": "Calendar Year",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0CALYEAR": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "Calendar Year"
+        },
+        "NUMDAY": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "Number of Days"
+        },
+        "NUMWDAY": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "Number of Workdays"
+        },
+        "DATEFROM": {
+          "type": "cds.Date",
+          "@EndUserText.label": "Valid from"
+        },
+        "DATETO": {
+          "type": "cds.Date",
+          "@EndUserText.label": "Valid to"
+        },
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0CALYEAR_HIER",
+          "on": [
+            {
+              "ref": [
+                "0CALYEAR"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0CALYEAR"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0CALYEAR_HIER": {
+      "kind": "entity",
+      "@EndUserText.label": "Parent-Child Hierarchy for Calendar Year",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
+      "elements": {
+        "HIER_NAME": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
+        },
+        "NODE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
+        },
+        "PARENT_ID": {
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
+        },
+        "0CALYEAR": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "Calendar Year"
+        },
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
+        }
+      }
+    },
+    "0FISCPER": {
+      "kind": "entity",
+      "@EndUserText.label": "Fiscal year/period",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0FISCPER": {
+          "key": true,
+          "type": "cds.String",
+          "length": 7,
+          "@EndUserText.label": "Fiscal year/period"
+        },
+        "FISCVARNT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@EndUserText.label": "Fiscal Year Variant"
+        },
+        "FISCPER3": {
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "Posting period"
+        },
+        "FISCYEAR": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "Fiscal year"
+        },
+        "NUMDAY": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "Number of Days"
+        },
+        "NUMWDAY": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "Number of Workdays"
+        },
+        "DATEFROM": {
+          "type": "cds.Date",
+          "@EndUserText.label": "Valid from"
+        },
+        "DATETO": {
+          "type": "cds.Date",
+          "@EndUserText.label": "Valid to"
+        },
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0FISCPER_HIER",
+          "on": [
+            {
+              "ref": [
+                "0FISCPER"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0FISCPER"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0FISCPER_HIER": {
+      "kind": "entity",
+      "@EndUserText.label": "Parent-Child Hierarchy for Fiscal year/period",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
+      "elements": {
+        "HIER_NAME": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
+        },
+        "NODE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
+        },
+        "PARENT_ID": {
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
+        },
+        "0FISCPER": {
+          "type": "cds.String",
+          "length": 7,
+          "@EndUserText.label": "Fiscal year/period"
+        },
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
+        }
+      }
+    },
+    "0FISCQRT": {
+      "kind": "entity",
+      "@EndUserText.label": "Fiscal Year/Quarter",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0FISCQRT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 5,
+          "@EndUserText.label": "Fiscal Year/Quarter"
+        },
+        "FISCVARNT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@EndUserText.label": "Fiscal Year Variant"
+        },
+        "FISCYEAR": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "Fiscal year"
+        },
+        "DATEFROM": {
+          "type": "cds.Date",
+          "@EndUserText.label": "Valid from"
+        },
+        "DATETO": {
+          "type": "cds.Date",
+          "@EndUserText.label": "Valid to"
+        },
+        "FISCQRT1": {
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Fiscal Quarter"
+        },
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0FISCQRT_HIER",
+          "on": [
+            {
+              "ref": [
+                "0FISCQRT"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0FISCQRT"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0FISCQRT_HIER": {
+      "kind": "entity",
+      "@EndUserText.label": "Parent-Child Hierarchy for Fiscal Year/Quarter",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
+      "elements": {
+        "HIER_NAME": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
+        },
+        "NODE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
+        },
+        "PARENT_ID": {
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
+        },
+        "0FISCQRT": {
+          "type": "cds.String",
+          "length": 5,
+          "@EndUserText.label": "Fiscal Year/Quarter"
+        },
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
+        }
+      }
+    },
+    "0FISCQRT1": {
+      "kind": "entity",
+      "@EndUserText.label": "Fiscal Quarter",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0FISCQRT1": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Fiscal Quarter"
+        }
+      }
+    },
+    "0FISCWEEK": {
+      "kind": "entity",
+      "@EndUserText.label": "Fiscal Year/Week",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0FISCWEEK": {
+          "key": true,
+          "type": "cds.String",
+          "length": 6,
+          "@EndUserText.label": "Fiscal Year/Week"
+        },
+        "FISCVARNT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@EndUserText.label": "Fiscal Year Variant"
+        },
+        "DATEFROM": {
+          "type": "cds.Date",
+          "@EndUserText.label": "Valid from"
+        },
+        "DATETO": {
+          "type": "cds.Date",
+          "@EndUserText.label": "Valid to"
+        },
+        "FISCWEEK2": {
+          "type": "cds.String",
+          "length": 2,
+          "@EndUserText.label": "Fiscal Week"
+        },
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0FISCWEEK_HIER",
+          "on": [
+            {
+              "ref": [
+                "0FISCWEEK"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0FISCWEEK"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0FISCWEEK_HIER": {
+      "kind": "entity",
+      "@EndUserText.label": "Parent-Child Hierarchy for Fiscal Year/Week",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
+      "elements": {
+        "HIER_NAME": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
+        },
+        "NODE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
+        },
+        "PARENT_ID": {
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
+        },
+        "0FISCWEEK": {
+          "type": "cds.String",
+          "length": 6,
+          "@EndUserText.label": "Fiscal Year/Week"
+        },
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
+        }
+      }
+    },
+    "0FISCWEEK2": {
+      "kind": "entity",
+      "@EndUserText.label": "Fiscal Week",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0FISCWEEK2": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@EndUserText.label": "Fiscal Week"
+        }
+      }
+    },
+    "0FISCYEAR": {
+      "kind": "entity",
+      "@EndUserText.label": "Fiscal year",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0FISCYEAR": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "Fiscal year",
+          "@Common.Text": {
+            "=": "_Text.TXTMD"
+          }
+        },
+        "FISCVARNT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@EndUserText.label": "Fiscal Year Variant"
+        },
+        "NUMDAY": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "Number of Days"
+        },
+        "NUMWDAY": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "Number of Workdays"
+        },
+        "DATEFROM": {
+          "type": "cds.Date",
+          "@EndUserText.label": "Valid from"
+        },
+        "DATETO": {
+          "type": "cds.Date",
+          "@EndUserText.label": "Valid to"
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0FISCYEAR_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0FISCYEAR"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0FISCYEAR"
+              ]
+            }
+          ]
+        },
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0FISCYEAR_HIER",
+          "on": [
+            {
+              "ref": [
+                "0FISCYEAR"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0FISCYEAR"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0FISCYEAR_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Fiscal year",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0FISCYEAR": {
+          "key": true,
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "Fiscal year"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTMD": {
+          "type": "cds.String",
+          "length": 60,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Medium Description"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0FISCYEAR_HIER": {
+      "kind": "entity",
+      "@EndUserText.label": "Parent-Child Hierarchy for Fiscal year",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
+      "elements": {
+        "HIER_NAME": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
+        },
+        "NODE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
+        },
+        "PARENT_ID": {
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
+        },
+        "0FISCYEAR": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "Fiscal year"
+        },
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
+        }
+      }
+    },
+    "0HIER_VERS": {
+      "kind": "entity",
+      "@EndUserText.label": "Hierarchy version",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0HIER_VERS": {
+          "key": true,
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "Hierarchy version",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0HIER_VERS_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0HIER_VERS"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0HIER_VERS"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0HIER_VERS_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Hierarchy version",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0HIER_VERS": {
+          "key": true,
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "Hierarchy version"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0INFOPROV": {
+      "kind": "entity",
+      "@EndUserText.label": "InfoProvider",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0INFOPROV": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "InfoProvider"
+        },
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0INFOPROV_HIER",
+          "on": [
+            {
+              "ref": [
+                "0INFOPROV"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0INFOPROV"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0INFOPROV_HIER": {
+      "kind": "entity",
+      "@EndUserText.label": "Parent-Child Hierarchy for InfoProvider",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
+      "elements": {
+        "HIER_NAME": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
+        },
+        "NODE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
+        },
+        "PARENT_ID": {
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
+        },
+        "0INFOPROV": {
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "InfoProvider"
+        },
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
+        }
+      }
+    },
+    "0PPM_VDE": {
+      "kind": "entity",
+      "@EndUserText.label": "Area - PPM Verif.",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0PPM_VDE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 60,
+          "@EndUserText.label": "Area - PPM Verif.",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0PPM_VDE_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0PPM_VDE"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0PPM_VDE"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0PPM_VDE_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Area - PPM Verif.",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0PPM_VDE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 60,
+          "@EndUserText.label": "Area - PPM Verif."
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        }
+      }
+    },
+    "0PPM_VPR": {
+      "kind": "entity",
+      "@EndUserText.label": "Product - PPM Verif.",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0PPM_VPR": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20,
+          "@EndUserText.label": "Product - PPM Verif.",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0PPM_VPR_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0PPM_VPR"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0PPM_VPR"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0PPM_VPR_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Product - PPM Verif.",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0PPM_VPR": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20,
+          "@EndUserText.label": "Product - PPM Verif."
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        }
+      }
+    },
+    "0REQPLAN": {
+      "kind": "entity",
+      "@EndUserText.label": "Request ID in Buffer",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0REQPLAN": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Request ID in Buffer",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0REQPLAN_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0REQPLAN"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0REQPLAN"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0REQPLAN_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Request ID in Buffer",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0REQPLAN": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Request ID in Buffer"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        }
+      }
+    },
+    "0RSPL_DATF": {
+      "kind": "entity",
+      "@EndUserText.label": "Date Format",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0RSPL_DATF": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Date Format",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0RSPL_DATF_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0RSPL_DATF"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0RSPL_DATF"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0RSPL_DATF_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Date Format",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0RSPL_DATF": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Date Format"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0RSPL_DECI": {
+      "kind": "entity",
+      "@EndUserText.label": "Decimal Notation",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0RSPL_DECI": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Decimal Notation",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0RSPL_DECI_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0RSPL_DECI"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0RSPL_DECI"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0RSPL_DECI_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Decimal Notation",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0RSPL_DECI": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Decimal Notation"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0RSPL_DIS0F": {
+      "kind": "entity",
+      "@EndUserText.label": "Response to errors",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0RSPL_DIS0F": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Response to errors",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0RSPL_DIS0F_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0RSPL_DIS0F"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0RSPL_DIS0F"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0RSPL_DIS0F_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Response to errors",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0RSPL_DIS0F": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Response to errors"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0RSPL_DUP": {
+      "kind": "entity",
+      "@EndUserText.label": "Check Duplicates",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0RSPL_DUP": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Check Duplicates",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0RSPL_DUP_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0RSPL_DUP"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0RSPL_DUP"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0RSPL_DUP_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Check Duplicates",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0RSPL_DUP": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Check Duplicates"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0RSPL_FCERR": {
+      "kind": "entity",
+      "@EndUserText.label": "Error Measure",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0RSPL_FCERR": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Error Measure",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0RSPL_FCERR_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0RSPL_FCERR"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0RSPL_FCERR"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0RSPL_FCERR_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Error Measure",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0RSPL_FCERR": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Error Measure"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0RSPL_FCOUT": {
+      "kind": "entity",
+      "@EndUserText.label": "Outlier Correction",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0RSPL_FCOUT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Outlier Correction",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0RSPL_FCOUT_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0RSPL_FCOUT"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0RSPL_FCOUT"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0RSPL_FCOUT_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Outlier Correction",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0RSPL_FCOUT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Outlier Correction"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0RSPL_FCSTR": {
+      "kind": "entity",
+      "@EndUserText.label": "Forecast Strategy",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0RSPL_FCSTR": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@EndUserText.label": "Forecast Strategy",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0RSPL_FCSTR_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0RSPL_FCSTR"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0RSPL_FCSTR"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0RSPL_FCSTR_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Forecast Strategy",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0RSPL_FCSTR": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@EndUserText.label": "Forecast Strategy"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0RSPL_OVMOD": {
+      "kind": "entity",
+      "@EndUserText.label": "Overwrite Mode",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0RSPL_OVMOD": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Overwrite Mode",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0RSPL_OVMOD_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0RSPL_OVMOD"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0RSPL_OVMOD"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0RSPL_OVMOD_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Overwrite Mode",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0RSPL_OVMOD": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Overwrite Mode"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0RSPL_PCCHN": {
+      "kind": "entity",
+      "@EndUserText.label": "Process Chain",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0RSPL_PCCHN": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25,
+          "@EndUserText.label": "Process Chain",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0RSPL_PCCHN_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0RSPL_PCCHN"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0RSPL_PCCHN"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0RSPL_PCCHN_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Process Chain",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0RSPL_PCCHN": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25,
+          "@EndUserText.label": "Process Chain"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0RSPL_PLSES": {
+      "kind": "entity",
+      "@EndUserText.label": "Planning Session",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0RSPL_PLSES": {
+          "key": true,
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "Planning Session",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "RSPL_SUBPL": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20,
+          "@EndUserText.label": "Plan"
+        },
+        "RSPL_HC": {
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Characteristic"
+        },
+        "RSPL_HIENM": {
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Name"
+        },
+        "RSPL_HIEVS": {
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "Hierarchy Version"
+        },
+        "RSPL_CRUSR": {
+          "type": "cds.String",
+          "length": 12,
+          "@EndUserText.label": "Created By"
+        },
+        "RSPL_CRTST": {
+          "type": "cds.String",
+          "length": 14,
+          "@EndUserText.label": "Created On"
+        },
+        "RSPL_CUSER": {
+          "type": "cds.String",
+          "length": 12,
+          "@EndUserText.label": "Last Changed By"
+        },
+        "RSPL_TSTMP": {
+          "type": "cds.String",
+          "length": 14,
+          "@EndUserText.label": "Last Change"
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0RSPL_PLSES_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0RSPL_PLSES"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0RSPL_PLSES"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0RSPL_PLSES_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Planning Session",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0RSPL_PLSES": {
+          "key": true,
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "Planning Session"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        },
+        "TXTMD": {
+          "type": "cds.String",
+          "length": 60,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Medium Description"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0RSPL_SUBPL": {
+      "kind": "entity",
+      "@EndUserText.label": "Plan",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0RSPL_SUBPL": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20,
+          "@EndUserText.label": "Plan",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "RSPL_BASIS": {
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Basic InfoProvider"
+        },
+        "RSPL_CRUSR": {
+          "type": "cds.String",
+          "length": 12,
+          "@EndUserText.label": "Created By"
+        },
+        "RSPL_CRTST": {
+          "type": "cds.String",
+          "length": 14,
+          "@EndUserText.label": "Created On"
+        },
+        "RSPL_CUSER": {
+          "type": "cds.String",
+          "length": 12,
+          "@EndUserText.label": "Last Changed By"
+        },
+        "RSPL_TSTMP": {
+          "type": "cds.String",
+          "length": 14,
+          "@EndUserText.label": "Last Change"
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0RSPL_SUBPL_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0RSPL_SUBPL"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0RSPL_SUBPL"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0RSPL_SUBPL_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Plan",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0RSPL_SUBPL": {
+          "key": true,
+          "type": "cds.String",
+          "length": 20,
+          "@EndUserText.label": "Plan"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        },
+        "TXTMD": {
+          "type": "cds.String",
+          "length": 60,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Medium Description"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0SWITCH": {
+      "kind": "entity",
+      "@EndUserText.label": "Switch",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0SWITCH": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Switch",
+          "@Common.Text": {
+            "=": "_Text.TXTMD"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0SWITCH_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0SWITCH"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0SWITCH"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0SWITCH_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Switch",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0SWITCH": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Switch"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTMD": {
+          "type": "cds.String",
+          "length": 60,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Medium Description"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0TCAACTVT": {
+      "kind": "entity",
+      "@EndUserText.label": "Activity in Analysis",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0TCAACTVT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@EndUserText.label": "Activity in Analysis",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0TCAACTVT_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0TCAACTVT"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0TCAACTVT"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0TCAACTVT_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Activity in Analysis",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0TCAACTVT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@EndUserText.label": "Activity in Analysis"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        }
+      }
+    },
+    "0TCAIFAREA": {
+      "kind": "entity",
+      "@EndUserText.label": "InfoArea Analys. Aut",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0TCAIFAREA": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "InfoArea Analys. Aut",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0TCAIFAREA_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0TCAIFAREA"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0TCAIFAREA"
+              ]
+            }
+          ]
+        },
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0TCAIFAREA_HIER",
+          "on": [
+            {
+              "ref": [
+                "0TCAIFAREA"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0TCAIFAREA"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0TCAIFAREA_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for InfoArea Analys. Aut",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0TCAIFAREA": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "InfoArea Analys. Aut"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        }
+      }
+    },
+    "0TCAIFAREA_HIER": {
+      "kind": "entity",
+      "@EndUserText.label": "Parent-Child Hierarchy for InfoArea Analys. Aut",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
+      "elements": {
+        "HIER_NAME": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
+        },
+        "NODE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
+        },
+        "PARENT_ID": {
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
+        },
+        "0TCAIFAREA": {
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "InfoArea Analys. Aut"
+        },
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
+        }
+      }
+    },
+    "0TCAKYFNM": {
+      "kind": "entity",
+      "@EndUserText.label": "KeyFig Analysis Auth",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0TCAKYFNM": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "KeyFig Analysis Auth",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0TCAKYFNM_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0TCAKYFNM"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0TCAKYFNM"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0TCAKYFNM_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for KeyFig Analysis Auth",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0TCAKYFNM": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "KeyFig Analysis Auth"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        }
+      }
+    },
+    "0TCTMDXFC": {
+      "kind": "entity",
+      "@EndUserText.label": "MDX Functions",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0TCTMDXFC": {
+          "key": true,
+          "type": "cds.String",
+          "length": 60,
+          "@EndUserText.label": "MDX Functions",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "TCTMDXRT": {
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "MDX: Return Type"
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0TCTMDXFC_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0TCTMDXFC"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0TCTMDXFC"
+              ]
+            }
+          ]
+        },
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0TCTMDXFC_HIER",
+          "on": [
+            {
+              "ref": [
+                "0TCTMDXFC"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0TCTMDXFC"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0TCTMDXFC_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for MDX Functions",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0TCTMDXFC": {
+          "key": true,
+          "type": "cds.String",
+          "length": 60,
+          "@EndUserText.label": "MDX Functions"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0TCTMDXFC_HIER": {
+      "kind": "entity",
+      "@EndUserText.label": "Parent-Child Hierarchy for MDX Functions",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
+      "elements": {
+        "HIER_NAME": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
+        },
+        "NODE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
+        },
+        "PARENT_ID": {
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
+        },
+        "0TCTMDXFC": {
+          "type": "cds.String",
+          "length": 60,
+          "@EndUserText.label": "MDX Functions"
+        },
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
+        }
+      }
+    },
+    "0ACTUALDATA": {
+      "kind": "entity",
+      "@EndUserText.label": "Currentness of Data",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0ACTUALDATA": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Currentness of Data",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0ACTUALDATA_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0ACTUALDATA"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0ACTUALDATA"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0ACTUALDATA_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Currentness of Data",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0ACTUALDATA": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Currentness of Data"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0ACTUALDATV": {
+      "kind": "entity",
+      "@EndUserText.label": "Currentness of Data",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0ACTUALDATV": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Currentness of Data",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0ACTUALDATV_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0ACTUALDATV"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0ACTUALDATV"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0ACTUALDATV_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Currentness of Data",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0ACTUALDATV": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Currentness of Data"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0BAL_DEPEND": {
+      "kind": "entity",
+      "@EndUserText.label": "Balance Dependency",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BAL_DEPEND": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Balance Dependency",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0BAL_DEPEND_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0BAL_DEPEND"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0BAL_DEPEND"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0BAL_DEPEND_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Balance Dependency",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0BAL_DEPEND": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Balance Dependency"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        },
+        "TXTMD": {
+          "type": "cds.String",
+          "length": 60,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Medium Description"
+        }
+      }
+    },
+    "0BPCALREOP": {
+      "kind": "entity",
+      "@EndUserText.label": "Actv. allow reopen",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BPCALREOP": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Actv. allow reopen",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0BPCALREOP_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0BPCALREOP"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0BPCALREOP"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0BPCALREOP_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Actv. allow reopen",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0BPCALREOP": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Actv. allow reopen"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        }
+      }
+    },
+    "0BPCINSTSTA": {
+      "kind": "entity",
+      "@EndUserText.label": "Instance status",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BPCINSTSTA": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@EndUserText.label": "Instance status",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0BPCINSTSTA_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0BPCINSTSTA"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0BPCINSTSTA"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0BPCINSTSTA_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Instance status",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0BPCINSTSTA": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@EndUserText.label": "Instance status"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        }
+      }
+    },
+    "0BPCISVALID": {
+      "kind": "entity",
+      "@EndUserText.label": "Is valid",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BPCISVALID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Is valid",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0BPCISVALID_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0BPCISVALID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0BPCISVALID"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0BPCISVALID_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Is valid",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0BPCISVALID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Is valid"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        }
+      }
+    },
+    "0BPCOPENCRT": {
+      "kind": "entity",
+      "@EndUserText.label": "Actv. open criteria",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BPCOPENCRT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Actv. open criteria",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0BPCOPENCRT_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0BPCOPENCRT"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0BPCOPENCRT"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0BPCOPENCRT_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Actv. open criteria",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0BPCOPENCRT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Actv. open criteria"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        }
+      }
+    },
+    "0BPCREQREVW": {
+      "kind": "entity",
+      "@EndUserText.label": "Actv. require review",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BPCREQREVW": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Actv. require review",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0BPCREQREVW_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0BPCREQREVW"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0BPCREQREVW"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0BPCREQREVW_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Actv. require review",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0BPCREQREVW": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Actv. require review"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        }
+      }
+    },
+    "0BPCRGNSTA": {
+      "kind": "entity",
+      "@EndUserText.label": "Actv. Inst. status",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BPCRGNSTA": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@EndUserText.label": "Actv. Inst. status",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0BPCRGNSTA_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0BPCRGNSTA"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0BPCRGNSTA"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0BPCRGNSTA_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Actv. Inst. status",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0BPCRGNSTA": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@EndUserText.label": "Actv. Inst. status"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        }
+      }
+    },
+    "0BPCTMPLSTA": {
+      "kind": "entity",
+      "@EndUserText.label": "Template status",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BPCTMPLSTA": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Template status",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0BPCTMPLSTA_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0BPCTMPLSTA"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0BPCTMPLSTA"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0BPCTMPLSTA_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Template status",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0BPCTMPLSTA": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Template status"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        }
+      }
+    },
+    "0CALMONTH2": {
+      "kind": "entity",
+      "@EndUserText.label": "Calendar month",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0CALMONTH2": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@EndUserText.label": "Calendar month",
+          "@Common.Text": {
+            "=": "_Text.TXTMD"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0CALMONTH2_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0CALMONTH2"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0CALMONTH2"
+              ]
+            }
+          ]
+        },
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0CALMONTH2_HIER",
+          "on": [
+            {
+              "ref": [
+                "0CALMONTH2"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0CALMONTH2"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0CALMONTH2_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Calendar month",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0CALMONTH2": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@EndUserText.label": "Calendar month"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTMD": {
+          "type": "cds.String",
+          "length": 60,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Medium Description"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0CALMONTH2_HIER": {
+      "kind": "entity",
+      "@EndUserText.label": "Parent-Child Hierarchy for Calendar month",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
+      "elements": {
+        "HIER_NAME": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
+        },
+        "NODE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
+        },
+        "PARENT_ID": {
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
+        },
+        "0CALMONTH2": {
+          "type": "cds.String",
+          "length": 2,
+          "@EndUserText.label": "Calendar month"
+        },
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
+        }
+      }
+    },
+    "0CALQUART1": {
+      "kind": "entity",
+      "@EndUserText.label": "Quarter",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0CALQUART1": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Quarter",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0CALQUART1_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0CALQUART1"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0CALQUART1"
+              ]
+            }
+          ]
+        },
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0CALQUART1_HIER",
+          "on": [
+            {
+              "ref": [
+                "0CALQUART1"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0CALQUART1"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0CALQUART1_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Quarter",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0CALQUART1": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Quarter"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0CALQUART1_HIER": {
+      "kind": "entity",
+      "@EndUserText.label": "Parent-Child Hierarchy for Quarter",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
+      "elements": {
+        "HIER_NAME": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
+        },
+        "NODE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
+        },
+        "PARENT_ID": {
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
+        },
+        "0CALQUART1": {
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Quarter"
+        },
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
+        }
+      }
+    },
+    "0HIER_HIEID": {
+      "kind": "entity",
+      "@EndUserText.label": "InternalHierarchy ID",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0HIER_HIEID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25,
+          "@EndUserText.label": "InternalHierarchy ID",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0HIER_HIEID_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0HIER_HIEID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0HIER_HIEID"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0HIER_HIEID_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for InternalHierarchy ID",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0HIER_HIEID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 25,
+          "@EndUserText.label": "InternalHierarchy ID"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        },
+        "TXTMD": {
+          "type": "cds.String",
+          "length": 60,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Medium Description"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0MANDT": {
+      "kind": "entity",
+      "@EndUserText.label": "Client",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0MANDT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "Client",
+          "@Common.Text": {
+            "=": "_Text.TXTMD"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0MANDT_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0MANDT"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0MANDT"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0MANDT_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Client",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0MANDT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "Client"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTMD": {
+          "type": "cds.String",
+          "length": 60,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Medium Description"
+        }
+      }
+    },
+    "0NEARLINE": {
+      "kind": "entity",
+      "@EndUserText.label": "Near-Line Storage",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0NEARLINE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Near-Line Storage",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0NEARLINE_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0NEARLINE"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0NEARLINE"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0NEARLINE_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Near-Line Storage",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0NEARLINE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Near-Line Storage"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0RSPL_LOCK": {
+      "kind": "entity",
+      "@EndUserText.label": "PPM Lock",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0RSPL_LOCK": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "PPM Lock",
+          "@Common.Text": {
+            "=": "_Text.TXTLG"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0RSPL_LOCK_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0RSPL_LOCK"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0RSPL_LOCK"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0RSPL_LOCK_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for PPM Lock",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0RSPL_LOCK": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "PPM Lock"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0RSPL_ORG": {
+      "kind": "entity",
+      "@EndUserText.label": "Area of Responsibil.",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0RSPL_ORG": {
+          "key": true,
+          "type": "cds.String",
+          "length": 60,
+          "@EndUserText.label": "Area of Responsibil.",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0RSPL_ORG_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0RSPL_ORG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0RSPL_ORG"
+              ]
+            }
+          ]
+        },
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0RSPL_ORG_HIER",
+          "on": [
+            {
+              "ref": [
+                "0RSPL_ORG"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0RSPL_ORG"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0RSPL_ORG_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Area of Responsibil.",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0RSPL_ORG": {
+          "key": true,
+          "type": "cds.String",
+          "length": 60,
+          "@EndUserText.label": "Area of Responsibil."
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        },
+        "TXTMD": {
+          "type": "cds.String",
+          "length": 60,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Medium Description"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0RSPL_ORG_ATTR_TD": {
+      "kind": "entity",
+      "@EndUserText.label": "Time-Dependent Attributes for Area of Responsibil.",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0RSPL_ORG": {
+          "key": true,
+          "type": "cds.String",
+          "length": 60,
+          "@EndUserText.label": "Area of Responsibil."
+        },
+        "DATE_FROM": {
+          "key": true,
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true
+        },
+        "DATE_TO": {
+          "key": true,
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true
+        },
+        "RSPL_RESP": {
+          "type": "cds.String",
+          "length": 12,
+          "@EndUserText.label": "User Responsible"
+        }
+      }
+    },
+    "0RSPL_ORG_HIER": {
+      "kind": "entity",
+      "@EndUserText.label": "Parent-Child Hierarchy for Area of Responsibil.",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
+      "elements": {
+        "HIER_NAME": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
+        },
+        "NODE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
+        },
+        "PARENT_ID": {
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
+        },
+        "0RSPL_ORG": {
+          "type": "cds.String",
+          "length": 60,
+          "@EndUserText.label": "Area of Responsibil."
+        },
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
+        }
+      }
+    },
+    "0TCTMDXRT": {
+      "kind": "entity",
+      "@EndUserText.label": "MDX: Return Type",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0TCTMDXRT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "MDX: Return Type",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0TCTMDXRT_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0TCTMDXRT"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0TCTMDXRT"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0TCTMDXRT_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for MDX: Return Type",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0TCTMDXRT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "MDX: Return Type"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        }
+      }
+    },
+    "0WEEKDAY1": {
+      "kind": "entity",
+      "@EndUserText.label": "Weekday",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0WEEKDAY1": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Weekday",
+          "@Common.Text": {
+            "=": "_Text.TXTSH"
+          }
+        },
+        "_Text": {
+          "type": "cds.Association",
+          "target": "0WEEKDAY1_TEXT",
+          "on": [
+            {
+              "ref": [
+                "0WEEKDAY1"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Text",
+                "0WEEKDAY1"
+              ]
+            }
+          ]
+        },
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0WEEKDAY1_HIER",
+          "on": [
+            {
+              "ref": [
+                "0WEEKDAY1"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0WEEKDAY1"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0WEEKDAY1_TEXT": {
+      "kind": "entity",
+      "@EndUserText.label": "Text for Weekday",
+      "@Analytics.dataCategory": "#TEXT",
+      "elements": {
+        "0WEEKDAY1": {
+          "key": true,
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Weekday"
+        },
+        "LANGUAGE_CODE": {
+          "key": true,
+          "type": "cds.String",
+          "length": 2,
+          "@Semantics.language": true,
+          "@EndUserText.label": "Language"
+        },
+        "TXTSH": {
+          "type": "cds.String",
+          "length": 20,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Short Description"
+        },
+        "TXTLG": {
+          "type": "cds.String",
+          "length": 100,
+          "@Semantics.text": true,
+          "@EndUserText.label": "Long Description"
+        }
+      }
+    },
+    "0WEEKDAY1_HIER": {
+      "kind": "entity",
+      "@EndUserText.label": "Parent-Child Hierarchy for Weekday",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
+      "elements": {
+        "HIER_NAME": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
+        },
+        "NODE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
+        },
+        "PARENT_ID": {
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
+        },
+        "0WEEKDAY1": {
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "Weekday"
+        },
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
+        }
+      }
+    },
+    "0BUCKET": {
+      "kind": "entity",
+      "@EndUserText.label": "Directory of Precalc",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0BUCKET": {
           "key": true,
           "type": "cds.String",
           "length": 10,
-          "@EndUserText.label": "FAP_BANK_CHAIN_SRV"
+          "@EndUserText.label": "Directory of Precalc"
         },
-        "LANGUAGE_CODE": {
-          "key": true,
-          "type": "cds.String",
-          "length": 2,
-          "@EndUserText.label": "Language"
-        },
-        "TXTSH": {
-          "type": "cds.String",
-          "length": 20,
-          "@EndUserText.label": "Short Description"
-        },
-        "TXTMD": {
-          "type": "cds.String",
-          "length": 60,
-          "@EndUserText.label": "Medium Description"
-        },
-        "TXTLG": {
-          "type": "cds.String",
-          "length": 100,
-          "@EndUserText.label": "Long Description"
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0BUCKET_HIER",
+          "on": [
+            {
+              "ref": [
+                "0BUCKET"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0BUCKET"
+              ]
+            }
+          ]
         }
       }
     },
-    "ZFAR_CUSTOMER_LIST_V2_0001": {
+    "0BUCKET_HIER": {
       "kind": "entity",
-      "@EndUserText.label": "FAR_CUSTOMER_LIST_V2",
+      "@EndUserText.label": "Parent-Child Hierarchy for Directory of Precalc",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
+      "elements": {
+        "HIER_NAME": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
+        },
+        "NODE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
+        },
+        "PARENT_ID": {
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
+        },
+        "0BUCKET": {
+          "type": "cds.String",
+          "length": 10,
+          "@EndUserText.label": "Directory of Precalc"
+        },
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
+        }
+      }
+    },
+    "0DATE": {
+      "kind": "entity",
+      "@EndUserText.label": "Date",
       "@Analytics.dataCategory": "#DIMENSION",
       "elements": {
-        "ZFAR_CUSTOMER_LIST_V2_0001": {
+        "0DATE": {
           "key": true,
           "type": "cds.String",
-          "length": 20,
-          "@EndUserText.label": "FAR_CUSTOMER_LIST_V2"
+          "length": 10,
+          "@EndUserText.label": "Date"
         },
-        "OBJECT_ID": {
-          "type": "cds.String",
-          "length": 20,
-          "@EndUserText.label": "OBJECT_ID"
-        },
-        "CHANGED_AT": {
-          "type": "cds.Date",
-          "@EndUserText.label": "CHANGED_AT"
-        },
-        "AMOUNT": {
-          "type": "cds.Decimal",
-          "precision": 17,
-          "scale": 2,
-          "@EndUserText.label": "AMOUNT"
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0DATE_HIER",
+          "on": [
+            {
+              "ref": [
+                "0DATE"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0DATE"
+              ]
+            }
+          ]
         }
       }
     },
-    "ZFAR_CUSTOMER_LIST_V2_0001_TEXT": {
+    "0DATE_HIER": {
       "kind": "entity",
-      "@EndUserText.label": "Text for FAR_CUSTOMER_LIST_V2",
-      "@Analytics.dataCategory": "#TEXT",
+      "@EndUserText.label": "Parent-Child Hierarchy for Date",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
       "elements": {
-        "ZFAR_CUSTOMER_LIST_V2_0001": {
+        "HIER_NAME": {
           "key": true,
           "type": "cds.String",
-          "length": 20,
-          "@EndUserText.label": "FAR_CUSTOMER_LIST_V2"
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
         },
-        "LANGUAGE_CODE": {
+        "NODE_ID": {
           "key": true,
           "type": "cds.String",
-          "length": 2,
-          "@EndUserText.label": "Language"
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
         },
-        "TXTSH": {
+        "PARENT_ID": {
           "type": "cds.String",
-          "length": 20,
-          "@EndUserText.label": "Short Description"
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
         },
-        "TXTMD": {
+        "0DATE": {
           "type": "cds.String",
-          "length": 60,
-          "@EndUserText.label": "Medium Description"
+          "length": 10,
+          "@EndUserText.label": "Date"
         },
-        "TXTLG": {
-          "type": "cds.String",
-          "length": 100,
-          "@EndUserText.label": "Long Description"
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
         }
       }
     },
-    "ZFAR_CUSTOMER_LINE_ITEMS_0001": {
+    "0FISCPER3": {
       "kind": "entity",
-      "@EndUserText.label": "FAR_CUSTOMER_LINE_ITEMS",
+      "@EndUserText.label": "Posting period",
       "@Analytics.dataCategory": "#DIMENSION",
       "elements": {
-        "ZFAR_CUSTOMER_LINE_ITEMS_0001": {
+        "0FISCPER3": {
           "key": true,
           "type": "cds.String",
-          "length": 20,
-          "@EndUserText.label": "FAR_CUSTOMER_LINE_ITEMS"
+          "length": 10,
+          "@EndUserText.label": "Posting period"
         },
-        "OBJECT_ID": {
-          "type": "cds.String",
-          "length": 20,
-          "@EndUserText.label": "OBJECT_ID"
-        },
-        "CHANGED_AT": {
-          "type": "cds.Date",
-          "@EndUserText.label": "CHANGED_AT"
-        },
-        "AMOUNT": {
-          "type": "cds.Decimal",
-          "precision": 17,
-          "scale": 2,
-          "@EndUserText.label": "AMOUNT"
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0FISCPER3_HIER",
+          "on": [
+            {
+              "ref": [
+                "0FISCPER3"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0FISCPER3"
+              ]
+            }
+          ]
         }
       }
     },
-    "ZFAR_CUSTOMER_LINE_ITEMS_0001_TEXT": {
+    "0FISCPER3_HIER": {
       "kind": "entity",
-      "@EndUserText.label": "Text for FAR_CUSTOMER_LINE_ITEMS",
-      "@Analytics.dataCategory": "#TEXT",
+      "@EndUserText.label": "Parent-Child Hierarchy for Posting period",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
       "elements": {
-        "ZFAR_CUSTOMER_LINE_ITEMS_0001": {
+        "HIER_NAME": {
           "key": true,
           "type": "cds.String",
-          "length": 20,
-          "@EndUserText.label": "FAR_CUSTOMER_LINE_ITEMS"
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
         },
-        "LANGUAGE_CODE": {
+        "NODE_ID": {
           "key": true,
           "type": "cds.String",
-          "length": 2,
-          "@EndUserText.label": "Language"
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
         },
-        "TXTSH": {
+        "PARENT_ID": {
           "type": "cds.String",
-          "length": 20,
-          "@EndUserText.label": "Short Description"
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
         },
-        "TXTMD": {
+        "0FISCPER3": {
           "type": "cds.String",
-          "length": 60,
-          "@EndUserText.label": "Medium Description"
+          "length": 10,
+          "@EndUserText.label": "Posting period"
         },
-        "TXTLG": {
-          "type": "cds.String",
-          "length": 100,
-          "@EndUserText.label": "Long Description"
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
         }
       }
     },
-    "Z_CUSTOMEROUTSTANDINGS_CDS_0001": {
+    "0HALFYEAR1": {
       "kind": "entity",
-      "@EndUserText.label": "Z_CUSTOMEROUTSTANDINGS_CDS",
+      "@EndUserText.label": "Halfyear",
       "@Analytics.dataCategory": "#DIMENSION",
       "elements": {
-        "Z_CUSTOMEROUTSTANDINGS_CDS_0001": {
+        "0HALFYEAR1": {
           "key": true,
           "type": "cds.String",
-          "length": 20,
-          "@EndUserText.label": "Z_CUSTOMEROUTSTANDINGS_CDS"
+          "length": 10,
+          "@EndUserText.label": "Halfyear"
         },
-        "OBJECT_ID": {
-          "type": "cds.String",
-          "length": 20,
-          "@EndUserText.label": "OBJECT_ID"
-        },
-        "CHANGED_AT": {
-          "type": "cds.Date",
-          "@EndUserText.label": "CHANGED_AT"
-        },
-        "AMOUNT": {
-          "type": "cds.Decimal",
-          "precision": 17,
-          "scale": 2,
-          "@EndUserText.label": "AMOUNT"
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0HALFYEAR1_HIER",
+          "on": [
+            {
+              "ref": [
+                "0HALFYEAR1"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0HALFYEAR1"
+              ]
+            }
+          ]
         }
       }
     },
-    "Z_CUSTOMEROUTSTANDINGS_CDS_0001_TEXT": {
+    "0HALFYEAR1_HIER": {
       "kind": "entity",
-      "@EndUserText.label": "Text for Z_CUSTOMEROUTSTANDINGS_CDS",
-      "@Analytics.dataCategory": "#TEXT",
+      "@EndUserText.label": "Parent-Child Hierarchy for Halfyear",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
       "elements": {
-        "Z_CUSTOMEROUTSTANDINGS_CDS_0001": {
+        "HIER_NAME": {
           "key": true,
           "type": "cds.String",
-          "length": 20,
-          "@EndUserText.label": "Z_CUSTOMEROUTSTANDINGS_CDS"
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
         },
-        "LANGUAGE_CODE": {
+        "NODE_ID": {
           "key": true,
           "type": "cds.String",
-          "length": 2,
-          "@EndUserText.label": "Language"
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
         },
-        "TXTSH": {
+        "PARENT_ID": {
           "type": "cds.String",
-          "length": 20,
-          "@EndUserText.label": "Short Description"
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
         },
-        "TXTMD": {
+        "0HALFYEAR1": {
           "type": "cds.String",
-          "length": 60,
-          "@EndUserText.label": "Medium Description"
+          "length": 10,
+          "@EndUserText.label": "Halfyear"
         },
-        "TXTLG": {
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
+        }
+      }
+    },
+    "0IOBJNM": {
+      "kind": "entity",
+      "@EndUserText.label": "InfoObject",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0IOBJNM": {
+          "key": true,
           "type": "cds.String",
-          "length": 100,
-          "@EndUserText.label": "Long Description"
+          "length": 10,
+          "@EndUserText.label": "InfoObject"
+        },
+        "_Hierarchy": {
+          "type": "cds.Association",
+          "target": "0IOBJNM_HIER",
+          "on": [
+            {
+              "ref": [
+                "0IOBJNM"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "_Hierarchy",
+                "0IOBJNM"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0IOBJNM_HIER": {
+      "kind": "entity",
+      "@EndUserText.label": "Parent-Child Hierarchy for InfoObject",
+      "@Analytics.dataCategory": "#HIERARCHY",
+      "@Hierarchy.parentChild": {
+        "directory": [
+          "HIER_NAME"
+        ],
+        "node": [
+          "NODE_ID"
+        ],
+        "parent": [
+          "PARENT_ID"
+        ]
+      },
+      "elements": {
+        "HIER_NAME": {
+          "key": true,
+          "type": "cds.String",
+          "length": 30,
+          "@EndUserText.label": "Hierarchy Technical Name"
+        },
+        "NODE_ID": {
+          "key": true,
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Hierarchy Node"
+        },
+        "PARENT_ID": {
+          "type": "cds.String",
+          "length": 32,
+          "@EndUserText.label": "Parent Node"
+        },
+        "0IOBJNM": {
+          "type": "cds.String",
+          "length": 10,
+          "@EndUserText.label": "InfoObject"
+        },
+        "VALID_FROM": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.from": true,
+          "@EndUserText.label": "Valid From Date"
+        },
+        "VALID_TO": {
+          "type": "cds.Date",
+          "@Semantics.businessDate.to": true,
+          "@EndUserText.label": "Valid To Date"
+        }
+      }
+    },
+    "0CURRENCY": {
+      "kind": "entity",
+      "@EndUserText.label": "Currency Key",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0CURRENCY": {
+          "key": true,
+          "type": "cds.String",
+          "length": 5,
+          "@EndUserText.label": "Currency Key"
+        }
+      }
+    },
+    "0UNIT": {
+      "kind": "entity",
+      "@EndUserText.label": "Unit of Measure",
+      "@Analytics.dataCategory": "#DIMENSION",
+      "elements": {
+        "0UNIT": {
+          "key": true,
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "Unit of Measure"
         }
       }
     }

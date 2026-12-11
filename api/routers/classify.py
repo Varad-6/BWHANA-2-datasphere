@@ -108,3 +108,18 @@ def assess_object_compatibility(
         "migration_approach": migration_approach,
         "risks": risks,
     }
+
+
+@router.get("/compatibility/{tech_name}")
+def get_olap_compatibility_scorecard(
+    tech_name: str,
+    db: RepositoryManager = Depends(get_db),
+) -> Dict[str, Any]:
+    """Return Pre-Migration OLAP Feature Compatibility Scorecard for a BEx Query or InfoProvider."""
+    from fastapi import HTTPException
+    from generators.t9_analytic_model import AnalyticModelMigrator
+
+    try:
+        return AnalyticModelMigrator(db).build_query_compatibility_scorecard(tech_name)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))

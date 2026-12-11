@@ -1,0 +1,248 @@
+{
+  "$schema": "https://sap.com/csn/v1",
+  "meta": {
+    "creator": "BW4HANA-Datasphere-Migration-Accelerator",
+    "version": "1.0.0"
+  },
+  "definitions": {
+    "ZQ_ZCP_ZAIS_EKPO": {
+      "kind": "entity",
+      "@EndUserText.label": "Analytic Query on ZCP_ZAIS_EKPO",
+      "@Analytics.dataCategory": "#CUBE",
+      "@Analytics.analyticModel": true,
+      "elements": {
+        "EBELP": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "EBELP",
+          "@Analytics.Measure": true
+        },
+        "KTMNG": {
+          "type": "cds.Decimal",
+          "precision": 8,
+          "scale": 3,
+          "@EndUserText.label": "KTMNG",
+          "@Analytics.Measure": true
+        },
+        "MENGE": {
+          "type": "cds.Decimal",
+          "precision": 8,
+          "scale": 3,
+          "@Semantics.quantity.unitOfMeasure": "MEINS",
+          "@EndUserText.label": "MENGE",
+          "@Analytics.Measure": true
+        },
+        "ZTERM": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "ZTERM",
+          "@Analytics.Measure": true
+        },
+        "EBELN": {
+          "type": "cds.String",
+          "length": 11,
+          "@EndUserText.label": "EBELN",
+          "@Analytics.Dimension": true
+        },
+        "AEDAT": {
+          "type": "cds.String",
+          "length": 10,
+          "@EndUserText.label": "AEDAT",
+          "@Analytics.Dimension": true
+        },
+        "EMATN": {
+          "type": "cds.String",
+          "length": 18,
+          "@EndUserText.label": "EMATN",
+          "@Analytics.Dimension": true
+        },
+        "WERKS": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "WERKS",
+          "@Analytics.Dimension": true
+        },
+        "MEINS": {
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "MEINS",
+          "@Analytics.Dimension": true
+        },
+        "BPRME": {
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "BPRME",
+          "@Analytics.Dimension": true
+        },
+        "BSTYP": {
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "BSTYP",
+          "@Analytics.Dimension": true
+        },
+        "BSART": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "BSART",
+          "@Analytics.Dimension": true
+        },
+        "SPRAS": {
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "SPRAS",
+          "@Analytics.Dimension": true
+        }
+      },
+      "@Analytics.baseModel": "ZCP_ZAIS_EKPO"
+    },
+    "ZCP_ZAIS_EKPO": {
+      "kind": "entity",
+      "@EndUserText.label": "CompositeProvider over ZAIS_EKPO",
+      "@Analytics.dataCategory": "#CUBE",
+      "query": "WITH\n  \"ROOT_ZCP_ZAIS_EKPO\" AS (\n    SELECT\n    \"EBELN\",\n    \"EBELP\",\n    \"AEDAT\",\n    \"EMATN\",\n    \"WERKS\",\n    \"KTMNG\",\n    \"MENGE\",\n    \"MEINS\",\n    \"BPRME\",\n    \"BSTYP\",\n    \"BSART\",\n    \"SPRAS\",\n    \"ZTERM\"\n    FROM \"ZAIS_EKPO\"\n  )\nSELECT *\nFROM \"ROOT_ZCP_ZAIS_EKPO\"",
+      "elements": {
+        "EBELN": {
+          "type": "cds.String",
+          "length": 11,
+          "@EndUserText.label": "EBELN",
+          "key": true
+        },
+        "EBELP": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "EBELP",
+          "key": true
+        },
+        "AEDAT": {
+          "type": "cds.String",
+          "length": 10,
+          "@EndUserText.label": "AEDAT"
+        },
+        "EMATN": {
+          "type": "cds.String",
+          "length": 18,
+          "@EndUserText.label": "EMATN"
+        },
+        "WERKS": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "WERKS"
+        },
+        "KTMNG": {
+          "type": "cds.Decimal",
+          "precision": 8,
+          "scale": 3,
+          "@EndUserText.label": "KTMNG"
+        },
+        "MENGE": {
+          "type": "cds.Decimal",
+          "precision": 8,
+          "scale": 3,
+          "@EndUserText.label": "MENGE",
+          "@Semantics.quantity.unitOfMeasure": "MEINS"
+        },
+        "MEINS": {
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "MEINS"
+        },
+        "BPRME": {
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "BPRME"
+        },
+        "BSTYP": {
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "BSTYP"
+        },
+        "BSART": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "BSART"
+        },
+        "SPRAS": {
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "SPRAS"
+        },
+        "ZTERM": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "ZTERM"
+        }
+      }
+    },
+    "ZAIS_EKPO": {
+      "kind": "entity",
+      "@EndUserText.label": "Active Data Table for DataStore ZAIS_EKPO",
+      "@Analytics.dataCategory": "#FACT",
+      "elements": {
+        "EBELN": {
+          "type": "cds.String",
+          "length": 11,
+          "@EndUserText.label": "EBELN",
+          "key": true
+        },
+        "EBELP": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "EBELP",
+          "key": true
+        },
+        "AEDAT": {
+          "type": "cds.String",
+          "length": 10,
+          "@EndUserText.label": "AEDAT"
+        },
+        "EMATN": {
+          "type": "cds.String",
+          "length": 18,
+          "@EndUserText.label": "EMATN"
+        },
+        "WERKS": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "WERKS"
+        },
+        "KTMNG": {
+          "type": "cds.Decimal",
+          "precision": 8,
+          "scale": 3,
+          "@EndUserText.label": "KTMNG"
+        },
+        "MENGE": {
+          "type": "cds.Decimal",
+          "precision": 8,
+          "scale": 3,
+          "@EndUserText.label": "MENGE",
+          "@Semantics.quantity.unitOfMeasure": "MEINS"
+        },
+        "MEINS": {
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "MEINS"
+        },
+        "BPRME": {
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "BPRME"
+        },
+        "BSTYP": {
+          "type": "cds.String",
+          "length": 3,
+          "@EndUserText.label": "BSTYP"
+        },
+        "BSART": {
+          "type": "cds.String",
+          "length": 4,
+          "@EndUserText.label": "BSART"
+        },
+        "SPRAS": {
+          "type": "cds.String",
+          "length": 1,
+          "@EndUserText.label": "SPRAS"
+        },
+        "ZTERM": {
+          "type": "cds.Integer",
+          "@EndUserText.label": "ZTERM"
+        }
+      }
+    }
+  }
+}
